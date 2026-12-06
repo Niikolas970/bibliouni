@@ -2,11 +2,11 @@
   "collection": {
     "item": [
       {
-        "id": "c122cd66-4a45-4c3a-ac15-0ad39e32be17",
+        "id": "e9a45e79-567d-4dc6-9145-6e458412c37d",
         "name": "Flujo de negocio",
         "item": [
           {
-            "id": "01dea472-7ab0-46f8-bcdb-a1c0763ee29c",
+            "id": "9413f7ee-f630-4ea6-825a-7b63fc5b036e",
             "name": "Estado",
             "request": {
               "url": {
@@ -27,19 +27,19 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "c2cbd4db-bae9-4902-8774-f700ac87e8fa",
+                  "id": "786787c9-a5bb-41fa-a99a-111a905ce796",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
                     "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});"
                   ],
-                  "_lastExecutionId": "18f77d82-9d70-4b78-a79c-a4d7e5f75728"
+                  "_lastExecutionId": "d1d2dd1e-2088-4b9c-86ec-2d9f5876eef5"
                 }
               }
             ]
           },
           {
-            "id": "81087348-9559-4a2f-9003-f2fe1942ec06",
+            "id": "d1973732-cdf3-48bd-84d3-64704c80e872",
             "name": "Crear libro",
             "request": {
               "url": {
@@ -70,7 +70,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "9bb6c6a1-c14b-469f-9da0-3b35a1e7b5ef",
+                  "id": "7f1f613f-4086-4a87-b491-e4fe180943db",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
@@ -78,13 +78,13 @@
                     "pm.collectionVariables.set('libroId',pm.response.json().id);",
                     "pm.test('Contrato libro',()=>{const j=pm.response.json();['titulo','autor','isbn'].forEach(k=>pm.expect(j[k]).to.be.a('string'));pm.expect(j.id).to.be.a('number');pm.expect(j.cantidadDisponible).to.be.a('number');});"
                   ],
-                  "_lastExecutionId": "014910ef-ff2a-473b-9b87-8b429b5e9dea"
+                  "_lastExecutionId": "0cf0cd20-d5dd-43b7-b5ca-18b50fe7ef1a"
                 }
               }
             ]
           },
           {
-            "id": "f8d956cb-ca2e-475a-8071-671cd7436e21",
+            "id": "ed8ce135-0bb4-4a5b-b48f-2c4bef49b480",
             "name": "Listar libros",
             "request": {
               "url": {
@@ -105,19 +105,19 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "d0c5e97d-1b78-431d-b486-00ef548dee31",
+                  "id": "ce9af6aa-9300-4cb1-9f06-500d157e7cfe",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
                     "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('array');});"
                   ],
-                  "_lastExecutionId": "bd25a3d0-fe28-4d03-ba5d-354625af0360"
+                  "_lastExecutionId": "34e65a68-0b44-41b6-8589-138bd215ef72"
                 }
               }
             ]
           },
           {
-            "id": "8ce5f93e-82fd-426a-a987-61c9f17bc0e7",
+            "id": "37595ce1-8f12-43b3-b785-07673fd2a3c3",
             "name": "Consultar libro",
             "request": {
               "url": {
@@ -139,20 +139,20 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "a98674cb-31e9-4cab-8f2e-2ca48bae7c3b",
+                  "id": "0d2b60dc-b09f-455b-a42b-5553a5cf8339",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
                     "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                     "pm.test('Contrato libro',()=>{const j=pm.response.json();['titulo','autor','isbn'].forEach(k=>pm.expect(j[k]).to.be.a('string'));pm.expect(j.id).to.be.a('number');pm.expect(j.cantidadDisponible).to.be.a('number');});"
                   ],
-                  "_lastExecutionId": "8a9de797-7f5c-4236-8288-ecc7a7beadef"
+                  "_lastExecutionId": "34034b01-2660-4398-a84c-35dfd448c49f"
                 }
               }
             ]
           },
           {
-            "id": "1372f3dd-b34b-4329-914a-36dd543f69a4",
+            "id": "287c27d1-08fb-4392-b9ec-e41df58cc676",
             "name": "Duplicado",
             "request": {
               "url": {
@@ -183,20 +183,20 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "9f5c993e-75b6-4a20-b46b-94f6d76bcf05",
+                  "id": "ac3a0023-fbd8-4860-94ef-9eff9adb054b",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
                     "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                     "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
                   ],
-                  "_lastExecutionId": "5de65940-ca3e-4190-bd3e-4d94a2e9cf30"
+                  "_lastExecutionId": "3d20bbbc-6118-47e4-8f87-dc30d8d378f3"
                 }
               }
             ]
           },
           {
-            "id": "000c7472-939d-4139-bfd5-b1ff4082678b",
+            "id": "aefe80bc-624d-444a-943a-5cca68e472f5",
             "name": "Cantidad negativa",
             "request": {
               "url": {
@@ -227,20 +227,20 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "0c8797d0-8903-463a-b694-71c188d99d47",
+                  "id": "ac831fdc-b098-4c9d-8000-a6e11561aca4",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
                     "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                     "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
                   ],
-                  "_lastExecutionId": "63512cec-a33b-4453-8842-906324629121"
+                  "_lastExecutionId": "1b1e0500-0860-4617-8c3c-e4bffffe51fd"
                 }
               }
             ]
           },
           {
-            "id": "cd3f90a3-cf15-47b8-9b7c-80eae1109fff",
+            "id": "302fa4f9-7517-4ec1-90e1-8d0833e15f92",
             "name": "Libro incompleto",
             "request": {
               "url": {
@@ -271,20 +271,20 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "f34977b8-5977-42f4-ae34-1b9c22c4f2d2",
+                  "id": "8411ab4a-bc64-49a9-9192-5405f93b0914",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
                     "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                     "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
                   ],
-                  "_lastExecutionId": "35a0481f-9511-4cc0-9e83-744f738da9ad"
+                  "_lastExecutionId": "5a5e0fb5-d7ab-426a-ad94-a96e9588860f"
                 }
               }
             ]
           },
           {
-            "id": "bd36df65-4c9e-4038-89af-c571e6ca39f6",
+            "id": "100e4b93-70c0-46ff-a899-b68839fae05f",
             "name": "Actualizar libro",
             "request": {
               "url": {
@@ -316,20 +316,20 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "6f34fabb-0b97-4c0d-a080-39eda137d7cc",
+                  "id": "40a3e03c-59de-4327-baf3-a2bbac50c9d5",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
                     "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                     "pm.test('Contrato libro',()=>{const j=pm.response.json();['titulo','autor','isbn'].forEach(k=>pm.expect(j[k]).to.be.a('string'));pm.expect(j.id).to.be.a('number');pm.expect(j.cantidadDisponible).to.be.a('number');});"
                   ],
-                  "_lastExecutionId": "c3fb8def-ad92-44ad-90c0-bc9568b00ff6"
+                  "_lastExecutionId": "db4feb2c-1719-4dcb-a74d-04ce5dd6bda8"
                 }
               }
             ]
           },
           {
-            "id": "f77b192a-5f83-49c5-a560-9ac547736b9d",
+            "id": "10c360b4-a516-4b87-8eae-91949ea48af2",
             "name": "Actualizar invalido",
             "request": {
               "url": {
@@ -361,20 +361,20 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "b0553d66-ff8f-4df2-9713-48bd4faa9f58",
+                  "id": "9fb1b07e-6d5a-4f96-b058-c57667a29d57",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
                     "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                     "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
                   ],
-                  "_lastExecutionId": "2f4154ba-4c49-4d93-bc63-a9ac5edc8fcb"
+                  "_lastExecutionId": "0636953d-ae57-4327-bbe8-aec547df121b"
                 }
               }
             ]
           },
           {
-            "id": "280466a3-5795-4a0a-8c5f-d4c6dc720c2c",
+            "id": "2d0e49e0-d089-439f-a880-9e18cc3a2ec3",
             "name": "Crear estudiante",
             "request": {
               "url": {
@@ -405,7 +405,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "83f0f09f-1c47-423a-9976-490a4f377fe1",
+                  "id": "72d0127d-49e8-4b66-8861-e140d9f12a65",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
@@ -413,13 +413,13 @@
                     "pm.collectionVariables.set('estudianteId',pm.response.json().id);",
                     "pm.test('Contrato estudiante',()=>{const j=pm.response.json();pm.expect(j.id).to.be.a('number');['nombre','correo','identificacion'].forEach(k=>pm.expect(j[k]).to.be.a('string'));});"
                   ],
-                  "_lastExecutionId": "6d48e8cf-5719-4203-9155-866704e169a8"
+                  "_lastExecutionId": "9959ffdb-d0c2-4100-bb7f-6c6ea72f075f"
                 }
               }
             ]
           },
           {
-            "id": "f8c63e29-bc67-4117-b1c7-1b173f207dcc",
+            "id": "f12d2c65-2da8-416a-801f-3814acf2c4db",
             "name": "Crear prestamo",
             "request": {
               "url": {
@@ -450,7 +450,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "dd80e0c7-ee38-4698-89ff-299cfd7c8888",
+                  "id": "b736fc79-9a4c-4136-8926-3547db89bd75",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
@@ -458,13 +458,13 @@
                     "pm.collectionVariables.set('prestamoId',pm.response.json().id);",
                     "pm.test('Contrato prestamo',()=>{const j=pm.response.json();pm.expect(j.id).to.be.a('number');pm.expect(j.libro.id).to.be.a('number');pm.expect(j.estudiante.id).to.be.a('number');pm.expect(j.fechaPrestamo).to.be.a('string');});"
                   ],
-                  "_lastExecutionId": "1870252b-e843-4fcd-95a2-9148ac7e1a5d"
+                  "_lastExecutionId": "a1c127b2-6ba0-4c75-a2c5-82b89e953e90"
                 }
               }
             ]
           },
           {
-            "id": "edc4df36-70db-42de-8c03-ddb25401c56b",
+            "id": "eba2398b-acb8-486d-877b-3e5114be8dea",
             "name": "Sin disponibilidad",
             "request": {
               "url": {
@@ -495,20 +495,20 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "ffee3a7a-35b9-406c-a9b9-0ee6bdea32fa",
+                  "id": "a433b0b9-5a70-4fec-b240-b857339780b5",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
                     "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                     "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
                   ],
-                  "_lastExecutionId": "ea76fda4-a65f-4ee4-bc65-97949dda5236"
+                  "_lastExecutionId": "a0abe78e-d471-4c08-b561-364ebfebb61b"
                 }
               }
             ]
           },
           {
-            "id": "7b4891e3-1170-465e-91de-d9bfa6ecdec9",
+            "id": "9d3b9bd9-a87a-42a3-8bd0-8745e46ec021",
             "name": "Listar prestamos",
             "request": {
               "url": {
@@ -529,19 +529,19 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "add6cde5-4add-4907-bad3-e134e328a9eb",
+                  "id": "cd1d17ad-86b4-470d-b121-834ffec5a34f",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
                     "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('array');});"
                   ],
-                  "_lastExecutionId": "c3d08363-9fe6-464e-b0b2-aecd8c32552f"
+                  "_lastExecutionId": "92a9c456-0289-427f-ace7-94257f3fd566"
                 }
               }
             ]
           },
           {
-            "id": "f6fe5ce7-8b5c-48d6-b941-1c79f48897f8",
+            "id": "d8316b0f-451d-4cab-91ce-0f708c967d46",
             "name": "Consultar prestamo",
             "request": {
               "url": {
@@ -563,20 +563,20 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "00411b15-0453-431a-b9df-a4997984c8fb",
+                  "id": "3adc7c18-0edc-4a91-a493-f54450bebd6f",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
                     "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                     "pm.test('Contrato prestamo',()=>{const j=pm.response.json();pm.expect(j.id).to.be.a('number');pm.expect(j.libro.id).to.be.a('number');pm.expect(j.estudiante.id).to.be.a('number');pm.expect(j.fechaPrestamo).to.be.a('string');});"
                   ],
-                  "_lastExecutionId": "69df74cd-ca23-4e6e-a2c6-a1832025ba8b"
+                  "_lastExecutionId": "fc1b4a8f-d2bf-4f89-9abd-ec52d654b803"
                 }
               }
             ]
           },
           {
-            "id": "413f3615-2aa3-4043-839b-6a178bf9fa2d",
+            "id": "663d26c1-8225-487e-a5b6-15836bbcc2c3",
             "name": "Multa tardia",
             "request": {
               "url": {
@@ -604,20 +604,20 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "527e525a-c520-4a14-8b0b-a56a3721b321",
+                  "id": "f080a01e-ef0a-404f-b478-a7ab37750c83",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
                     "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                     "pm.test('Multa exacta',()=>pm.expect(pm.response.json().multa).to.eql(4000));"
                   ],
-                  "_lastExecutionId": "30a7bcd2-193d-4b94-912c-ec0c4523de8e"
+                  "_lastExecutionId": "3ff9c286-3c51-4a37-a814-1082084f6b49"
                 }
               }
             ]
           },
           {
-            "id": "d8fd2d0b-0f50-42ff-9f71-1972838a3f5d",
+            "id": "b196dae6-3169-477d-8ae8-b7970c2d42ef",
             "name": "Multa a tiempo",
             "request": {
               "url": {
@@ -645,20 +645,20 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "2c1a3738-4930-47a8-bbc4-4cfe20c030ad",
+                  "id": "6bedb1c5-2160-4858-9257-a17171c3bac5",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
                     "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                     "pm.test('Multa exacta',()=>pm.expect(pm.response.json().multa).to.eql(0));"
                   ],
-                  "_lastExecutionId": "27704dfc-1df8-4c8d-a1c0-dd2136bebece"
+                  "_lastExecutionId": "293f1b39-d6fa-4cea-86cf-65dd841716d9"
                 }
               }
             ]
           },
           {
-            "id": "853afc9d-a9f9-45af-b772-b2ec2c8be5de",
+            "id": "fc015676-589d-4b91-92e2-43e0a563fe6a",
             "name": "Devolver",
             "request": {
               "url": {
@@ -686,19 +686,19 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "11085113-a5e1-4fd6-bc02-5190773813dd",
+                  "id": "673dc41a-3826-478e-9d5a-2b3a133b68f7",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
                     "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});"
                   ],
-                  "_lastExecutionId": "fc1cef8c-355a-4572-8e8d-7e83bf4a3015"
+                  "_lastExecutionId": "aa7a6cec-2410-4e41-8cda-4657fa45fa5d"
                 }
               }
             ]
           },
           {
-            "id": "f677d52a-3243-43db-9251-214d91ac9b1f",
+            "id": "aaf2ff1f-bb14-4b0d-93db-80a3c20e9fda",
             "name": "Devolucion duplicada",
             "request": {
               "url": {
@@ -726,20 +726,20 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "8c7a0898-4118-4aba-9db6-7e07d6cf7673",
+                  "id": "e4967c63-dd50-4ba8-b7b7-a176b8be5888",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
                     "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                     "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
                   ],
-                  "_lastExecutionId": "8bc536f5-0bc2-4b79-8a84-5d1fe4998658"
+                  "_lastExecutionId": "f1d00242-fec8-441e-ab8a-e68284886f8d"
                 }
               }
             ]
           },
           {
-            "id": "07a6cdd4-70d0-46e0-a974-2c89d68375dc",
+            "id": "9fd75c97-f4b0-424f-a43c-1fb4b4968123",
             "name": "Prestamo incompleto",
             "request": {
               "url": {
@@ -770,20 +770,20 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "9e467508-0b95-4d3f-8e47-adc713579818",
+                  "id": "8c8521a6-570d-44e2-b21a-c7075543a3e5",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
                     "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                     "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
                   ],
-                  "_lastExecutionId": "e20aa23c-b28c-4a20-88e1-0a2b9554a5d9"
+                  "_lastExecutionId": "818df697-4ec8-4460-9dae-2291f9bdacf5"
                 }
               }
             ]
           },
           {
-            "id": "fe87f7df-e979-4c85-b2fa-7d1d5e142b4c",
+            "id": "dc169fb4-daf9-4a80-ba50-848d04108aa7",
             "name": "Integridad libro",
             "request": {
               "url": {
@@ -805,20 +805,20 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "c97ca431-39d1-4bc9-8975-5a5d15170ba4",
+                  "id": "ca9275b6-72f0-42b1-93e3-36a4800d7f56",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
                     "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                     "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
                   ],
-                  "_lastExecutionId": "2827b770-1e80-4985-b01e-4dc89dd6384e"
+                  "_lastExecutionId": "3a1ef536-3eb9-44cd-979e-c4aaf8326fae"
                 }
               }
             ]
           },
           {
-            "id": "a4b52f21-dd4f-4de0-9235-eb174398be6d",
+            "id": "862523cd-2e5f-4fa5-9812-c9cc4367f4f3",
             "name": "Estudiante invalido",
             "request": {
               "url": {
@@ -849,20 +849,20 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "832ee138-c056-4436-986d-a48cbd3851b2",
+                  "id": "5019aed9-3ceb-42bd-8a31-d360bf23ce6b",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
                     "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                     "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
                   ],
-                  "_lastExecutionId": "972b4796-d7b1-4b7a-a28c-9cc406e63fed"
+                  "_lastExecutionId": "faa74597-e391-40da-a0d7-603aebf5c687"
                 }
               }
             ]
           },
           {
-            "id": "e7aaf9d6-8893-4074-ae21-d99b59b22533",
+            "id": "385dded2-1847-4b2f-a3d0-6de50b0d23ae",
             "name": "Crear libro eliminable",
             "request": {
               "url": {
@@ -893,7 +893,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "1af382d6-12e7-43ea-926a-41da449ffb1e",
+                  "id": "62779e21-5e4f-4f3c-9b24-56cd0dd8701e",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
@@ -901,13 +901,13 @@
                     "pm.collectionVariables.set('eliminarId',pm.response.json().id);",
                     "pm.test('Contrato libro',()=>{const j=pm.response.json();['titulo','autor','isbn'].forEach(k=>pm.expect(j[k]).to.be.a('string'));pm.expect(j.id).to.be.a('number');pm.expect(j.cantidadDisponible).to.be.a('number');});"
                   ],
-                  "_lastExecutionId": "05fc8f64-4234-4044-98e1-7e3e980ccdf4"
+                  "_lastExecutionId": "5d23dd71-db03-4277-9bea-910d18d9b519"
                 }
               }
             ]
           },
           {
-            "id": "e2b1388f-6109-4b08-b319-b1cca648343c",
+            "id": "d9ec36bf-c7d8-4758-a4f2-3cd72148806c",
             "name": "Eliminar libro",
             "request": {
               "url": {
@@ -929,13 +929,13 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "99add194-e88c-4e98-8661-315f4899aebd",
+                  "id": "897de5e3-51ed-42ca-8c29-b83251b60fcb",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('HTTP 204',()=>pm.response.to.have.status(204));",
                     "pm.test('Sin cuerpo',()=>pm.expect(pm.response.text()).to.eql(''));"
                   ],
-                  "_lastExecutionId": "33bb1e38-dc11-4944-bc17-3a33f081f0c1"
+                  "_lastExecutionId": "ac687021-eddd-48df-b437-d49ec8a04a7a"
                 }
               }
             ]
@@ -948,12 +948,12 @@
       {
         "listen": "prerequest",
         "script": {
-          "id": "f0ad7f8f-169b-4bcd-8841-1b5f751b2db1",
+          "id": "f8e82eec-4e41-4585-ba05-358558119371",
           "type": "text/javascript",
           "exec": [
             "if (!pm.collectionVariables.get('isbn')) pm.collectionVariables.set('isbn','QA-'+Date.now());"
           ],
-          "_lastExecutionId": "6dfeec72-4229-49fd-9890-0327d60c7fbe"
+          "_lastExecutionId": "1180ca01-ec01-4363-849b-76621fbe2fb8"
         }
       }
     ],
@@ -965,7 +965,7 @@
       }
     ],
     "info": {
-      "_postman_id": "0687818c-7cce-4b58-8a14-658b9db5c360",
+      "_postman_id": "e18c4de3-bdac-40fe-b099-6e10bd8459a3",
       "name": "BiblioUni API",
       "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
     }
@@ -974,7 +974,7 @@
     "_": {
       "postman_variable_scope": "environment"
     },
-    "id": "b026f533-0434-40f3-9e07-70d503258078",
+    "id": "8ff64f01-251e-49ff-81d6-2ae24059719b",
     "name": "BiblioUni aislado",
     "values": [
       {
@@ -985,7 +985,7 @@
     ]
   },
   "globals": {
-    "id": "21a6be21-07ac-463b-9971-c20453573e07",
+    "id": "49406e61-6179-47e0-be1c-b7dca6f21046",
     "values": []
   },
   "run": {
@@ -1037,10 +1037,10 @@
       }
     },
     "timings": {
-      "responseAverage": 5.608695652173913,
-      "responseMin": 3,
-      "responseMax": 23,
-      "responseSd": 3.875666904011574,
+      "responseAverage": 47.43478260869565,
+      "responseMin": 4,
+      "responseMax": 563,
+      "responseSd": 120.6125042500755,
       "dnsAverage": 0,
       "dnsMin": 0,
       "dnsMax": 0,
@@ -1049,8 +1049,8 @@
       "firstByteMin": 0,
       "firstByteMax": 0,
       "firstByteSd": 0,
-      "started": 1796599134324,
-      "completed": 1796599136384
+      "started": 1796599382678,
+      "completed": 1796599385689
     },
     "executions": [
       {
@@ -1063,11 +1063,11 @@
           "eof": false,
           "bof": true,
           "cr": false,
-          "ref": "4ca39eef-7a40-4ea8-aeb6-4b601377b2cf",
-          "httpRequestId": "5dcbad29-1b55-405a-9fdc-091e3f186b6c"
+          "ref": "42696023-d444-4783-8e41-4ec366e0549b",
+          "httpRequestId": "94a2d406-26ba-4ab3-92cf-1856fd3e0cbb"
         },
         "item": {
-          "id": "01dea472-7ab0-46f8-bcdb-a1c0763ee29c",
+          "id": "9413f7ee-f630-4ea6-825a-7b63fc5b036e",
           "name": "Estado",
           "request": {
             "url": {
@@ -1088,13 +1088,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "c2cbd4db-bae9-4902-8774-f700ac87e8fa",
+                "id": "786787c9-a5bb-41fa-a99a-111a905ce796",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
                   "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});"
                 ],
-                "_lastExecutionId": "18f77d82-9d70-4b78-a79c-a4d7e5f75728"
+                "_lastExecutionId": "d1d2dd1e-2088-4b9c-86ec-2d9f5876eef5"
               }
             }
           ]
@@ -1131,7 +1131,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "d1fa4243-817a-4146-b285-544e2ac0402d",
+              "value": "ed4c1e84-6036-4e51-9df2-868263e26124",
               "system": true
             },
             {
@@ -1153,7 +1153,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "44a8c843-49fc-4dda-aac3-9c9bf6ed10b8",
+          "id": "a3ba6e4b-0e92-4715-b22b-cb790ec8d40d",
           "status": "OK",
           "code": 200,
           "header": [
@@ -1167,7 +1167,7 @@
             },
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 23:18:54 GMT"
+              "value": "Sun, 06 Dec 2026 23:23:02 GMT"
             },
             {
               "key": "Keep-Alive",
@@ -1232,10 +1232,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 23,
+          "responseTime": 251,
           "responseSize": 48
         },
-        "id": "01dea472-7ab0-46f8-bcdb-a1c0763ee29c",
+        "id": "9413f7ee-f630-4ea6-825a-7b63fc5b036e",
         "assertions": [
           {
             "assertion": "HTTP 200",
@@ -1249,15 +1249,15 @@
       },
       {
         "cursor": {
-          "ref": "1977bf11-6bab-478f-8b14-7f8b9058d594",
+          "ref": "332d9143-e533-4021-92e5-1fc3f594b48c",
           "length": 23,
           "cycles": 1,
           "position": 1,
           "iteration": 0,
-          "httpRequestId": "5f46c360-41fc-44b3-9b30-27f481b0f235"
+          "httpRequestId": "107718ac-b361-49f3-91ba-e429ed49c05c"
         },
         "item": {
-          "id": "81087348-9559-4a2f-9003-f2fe1942ec06",
+          "id": "d1973732-cdf3-48bd-84d3-64704c80e872",
           "name": "Crear libro",
           "request": {
             "url": {
@@ -1288,7 +1288,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "9bb6c6a1-c14b-469f-9da0-3b35a1e7b5ef",
+                "id": "7f1f613f-4086-4a87-b491-e4fe180943db",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
@@ -1296,7 +1296,7 @@
                   "pm.collectionVariables.set('libroId',pm.response.json().id);",
                   "pm.test('Contrato libro',()=>{const j=pm.response.json();['titulo','autor','isbn'].forEach(k=>pm.expect(j[k]).to.be.a('string'));pm.expect(j.id).to.be.a('number');pm.expect(j.cantidadDisponible).to.be.a('number');});"
                 ],
-                "_lastExecutionId": "014910ef-ff2a-473b-9b87-8b429b5e9dea"
+                "_lastExecutionId": "0cf0cd20-d5dd-43b7-b5ca-18b50fe7ef1a"
               }
             }
           ]
@@ -1337,7 +1337,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "e245ed9f-8a92-48a7-b5d1-1069252dd33a",
+              "value": "84fbe757-5f4a-4521-b646-f5019d065435",
               "system": true
             },
             {
@@ -1364,11 +1364,11 @@
           "method": "POST",
           "body": {
             "mode": "raw",
-            "raw": "{\"titulo\":\"Newman\",\"autor\":\"QA\",\"isbn\":\"QA-1796599134334\",\"cantidadDisponible\":1}"
+            "raw": "{\"titulo\":\"Newman\",\"autor\":\"QA\",\"isbn\":\"QA-1796599382689\",\"cantidadDisponible\":1}"
           }
         },
         "response": {
-          "id": "2dc9af18-50c1-4735-a3b4-abcdfd7f71e0",
+          "id": "dc1bdb39-4e17-4c5d-bb17-25b2ff749d42",
           "status": "Created",
           "code": 201,
           "header": [
@@ -1382,7 +1382,7 @@
             },
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 23:18:54 GMT"
+              "value": "Sun, 06 Dec 2026 23:23:03 GMT"
             },
             {
               "key": "Keep-Alive",
@@ -1446,12 +1446,12 @@
               53,
               57,
               57,
-              49,
               51,
-              52,
-              51,
-              51,
-              52,
+              56,
+              50,
+              54,
+              56,
+              57,
               34,
               44,
               34,
@@ -1482,15 +1482,15 @@
               100,
               34,
               58,
-              51,
+              49,
               125
             ]
           },
           "cookie": [],
-          "responseTime": 7,
+          "responseTime": 563,
           "responseSize": 88
         },
-        "id": "81087348-9559-4a2f-9003-f2fe1942ec06",
+        "id": "d1973732-cdf3-48bd-84d3-64704c80e872",
         "assertions": [
           {
             "assertion": "HTTP 201",
@@ -1508,15 +1508,15 @@
       },
       {
         "cursor": {
-          "ref": "3953366c-ac12-48d8-8103-85ba7b943c8e",
+          "ref": "3a2f98ce-451d-48e1-b488-6ea60fad9f9b",
           "length": 23,
           "cycles": 1,
           "position": 2,
           "iteration": 0,
-          "httpRequestId": "f86625da-a233-4404-8980-26e8024a69df"
+          "httpRequestId": "c13b772a-35e9-4afc-9718-d25964e5487b"
         },
         "item": {
-          "id": "f8d956cb-ca2e-475a-8071-671cd7436e21",
+          "id": "ed8ce135-0bb4-4a5b-b48f-2c4bef49b480",
           "name": "Listar libros",
           "request": {
             "url": {
@@ -1537,13 +1537,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "d0c5e97d-1b78-431d-b486-00ef548dee31",
+                "id": "ce9af6aa-9300-4cb1-9f06-500d157e7cfe",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
                   "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('array');});"
                 ],
-                "_lastExecutionId": "bd25a3d0-fe28-4d03-ba5d-354625af0360"
+                "_lastExecutionId": "34e65a68-0b44-41b6-8589-138bd215ef72"
               }
             }
           ]
@@ -1580,7 +1580,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "01834934-034f-489f-98d9-b9a0c7660dfe",
+              "value": "19b5263b-75de-445a-b8bd-ac0880f32578",
               "system": true
             },
             {
@@ -1602,7 +1602,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "c96c2c2a-5490-4b89-8fc8-be429aeaec14",
+          "id": "3730fc5d-5f68-4a7a-a532-0ec84397adf7",
           "status": "OK",
           "code": 200,
           "header": [
@@ -1612,11 +1612,11 @@
             },
             {
               "key": "Content-Length",
-              "value": "179"
+              "value": "90"
             },
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 23:18:54 GMT"
+              "value": "Sun, 06 Dec 2026 23:23:03 GMT"
             },
             {
               "key": "Keep-Alive",
@@ -1681,101 +1681,12 @@
               53,
               57,
               57,
-              49,
-              49,
-              55,
               51,
-              48,
-              48,
-              34,
-              44,
-              34,
-              99,
-              97,
-              110,
-              116,
-              105,
-              100,
-              97,
-              100,
-              68,
-              105,
-              115,
-              112,
-              111,
-              110,
-              105,
-              98,
-              108,
-              101,
-              34,
-              58,
-              49,
-              44,
-              34,
-              105,
-              100,
-              34,
-              58,
-              49,
-              125,
-              44,
-              123,
-              34,
-              116,
-              105,
-              116,
-              117,
-              108,
-              111,
-              34,
-              58,
-              34,
-              78,
-              101,
-              119,
-              109,
-              97,
-              110,
-              34,
-              44,
-              34,
-              97,
-              117,
-              116,
-              111,
-              114,
-              34,
-              58,
-              34,
-              81,
-              65,
-              34,
-              44,
-              34,
-              105,
-              115,
-              98,
-              110,
-              34,
-              58,
-              34,
-              81,
-              65,
-              45,
-              49,
-              55,
-              57,
+              56,
+              50,
               54,
-              53,
+              56,
               57,
-              57,
-              49,
-              51,
-              52,
-              51,
-              51,
-              52,
               34,
               44,
               34,
@@ -1806,16 +1717,16 @@
               100,
               34,
               58,
-              51,
+              49,
               125,
               93
             ]
           },
           "cookie": [],
-          "responseTime": 5,
-          "responseSize": 179
+          "responseTime": 32,
+          "responseSize": 90
         },
-        "id": "f8d956cb-ca2e-475a-8071-671cd7436e21",
+        "id": "ed8ce135-0bb4-4a5b-b48f-2c4bef49b480",
         "assertions": [
           {
             "assertion": "HTTP 200",
@@ -1829,15 +1740,15 @@
       },
       {
         "cursor": {
-          "ref": "7b214b17-eac7-4ead-bf50-09210d6f13e7",
+          "ref": "41f021af-4f4c-4f90-abf1-44e17195ec7c",
           "length": 23,
           "cycles": 1,
           "position": 3,
           "iteration": 0,
-          "httpRequestId": "b48816e8-1c4a-401d-bde0-99579f55296c"
+          "httpRequestId": "7bfbcfe2-8592-4b7a-a6d2-d9b0a681f4c5"
         },
         "item": {
-          "id": "8ce5f93e-82fd-426a-a987-61c9f17bc0e7",
+          "id": "37595ce1-8f12-43b3-b785-07673fd2a3c3",
           "name": "Consultar libro",
           "request": {
             "url": {
@@ -1859,14 +1770,14 @@
             {
               "listen": "test",
               "script": {
-                "id": "a98674cb-31e9-4cab-8f2e-2ca48bae7c3b",
+                "id": "0d2b60dc-b09f-455b-a42b-5553a5cf8339",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
                   "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                   "pm.test('Contrato libro',()=>{const j=pm.response.json();['titulo','autor','isbn'].forEach(k=>pm.expect(j[k]).to.be.a('string'));pm.expect(j.id).to.be.a('number');pm.expect(j.cantidadDisponible).to.be.a('number');});"
                 ],
-                "_lastExecutionId": "8a9de797-7f5c-4236-8288-ecc7a7beadef"
+                "_lastExecutionId": "34034b01-2660-4398-a84c-35dfd448c49f"
               }
             }
           ]
@@ -1878,7 +1789,7 @@
             "path": [
               "api",
               "libros",
-              "3"
+              "1"
             ],
             "host": [
               "localhost"
@@ -1904,7 +1815,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "23808034-8ed1-4ba8-a60e-f4139fa8fbb5",
+              "value": "7005e9f4-75c2-4838-aa20-f4f0a4de5a20",
               "system": true
             },
             {
@@ -1926,7 +1837,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "2e652151-0a14-4486-b97c-7e5ec39fb22d",
+          "id": "21b2ab4d-a179-4c94-9aac-3124ec5b12c8",
           "status": "OK",
           "code": 200,
           "header": [
@@ -1940,7 +1851,7 @@
             },
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 23:18:54 GMT"
+              "value": "Sun, 06 Dec 2026 23:23:03 GMT"
             },
             {
               "key": "Keep-Alive",
@@ -2004,12 +1915,12 @@
               53,
               57,
               57,
-              49,
               51,
-              52,
-              51,
-              51,
-              52,
+              56,
+              50,
+              54,
+              56,
+              57,
               34,
               44,
               34,
@@ -2040,15 +1951,15 @@
               100,
               34,
               58,
-              51,
+              49,
               125
             ]
           },
           "cookie": [],
-          "responseTime": 4,
+          "responseTime": 9,
           "responseSize": 88
         },
-        "id": "8ce5f93e-82fd-426a-a987-61c9f17bc0e7",
+        "id": "37595ce1-8f12-43b3-b785-07673fd2a3c3",
         "assertions": [
           {
             "assertion": "HTTP 200",
@@ -2066,15 +1977,15 @@
       },
       {
         "cursor": {
-          "ref": "35f34253-063f-4b60-b41a-07019250f8f9",
+          "ref": "30b7a230-8e74-4fc6-8e6c-179e24bf94d3",
           "length": 23,
           "cycles": 1,
           "position": 4,
           "iteration": 0,
-          "httpRequestId": "46fb6aac-3a2b-46a9-be58-f85db4481615"
+          "httpRequestId": "289c98a7-9541-41c6-9482-b922dac7a840"
         },
         "item": {
-          "id": "1372f3dd-b34b-4329-914a-36dd543f69a4",
+          "id": "287c27d1-08fb-4392-b9ec-e41df58cc676",
           "name": "Duplicado",
           "request": {
             "url": {
@@ -2105,14 +2016,14 @@
             {
               "listen": "test",
               "script": {
-                "id": "9f5c993e-75b6-4a20-b46b-94f6d76bcf05",
+                "id": "ac3a0023-fbd8-4860-94ef-9eff9adb054b",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
                   "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                   "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
                 ],
-                "_lastExecutionId": "5de65940-ca3e-4190-bd3e-4d94a2e9cf30"
+                "_lastExecutionId": "3d20bbbc-6118-47e4-8f87-dc30d8d378f3"
               }
             }
           ]
@@ -2153,7 +2064,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "3ecf1a5a-9e8f-47e5-82a0-6f1c22459d75",
+              "value": "0c0d061b-bd5b-40e3-99ac-26e2e1ef6195",
               "system": true
             },
             {
@@ -2180,11 +2091,11 @@
           "method": "POST",
           "body": {
             "mode": "raw",
-            "raw": "{\"titulo\":\"Newman\",\"autor\":\"QA\",\"isbn\":\"QA-1796599134334\",\"cantidadDisponible\":1}"
+            "raw": "{\"titulo\":\"Newman\",\"autor\":\"QA\",\"isbn\":\"QA-1796599382689\",\"cantidadDisponible\":1}"
           }
         },
         "response": {
-          "id": "d9effffb-23a6-4bb8-8ebd-06478cf2d10a",
+          "id": "40cf7526-deb7-4616-9fba-dd955a3ca681",
           "status": "Conflict",
           "code": 409,
           "header": [
@@ -2198,7 +2109,7 @@
             },
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 23:18:54 GMT"
+              "value": "Sun, 06 Dec 2026 23:23:03 GMT"
             },
             {
               "key": "Keep-Alive",
@@ -2269,10 +2180,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 4,
+          "responseTime": 8,
           "responseSize": 54
         },
-        "id": "1372f3dd-b34b-4329-914a-36dd543f69a4",
+        "id": "287c27d1-08fb-4392-b9ec-e41df58cc676",
         "assertions": [
           {
             "assertion": "HTTP 409",
@@ -2290,15 +2201,15 @@
       },
       {
         "cursor": {
-          "ref": "03095951-b06a-4856-a7eb-bba727d19565",
+          "ref": "11c909e0-0b9c-4c53-a4f0-1b70c13c0fd9",
           "length": 23,
           "cycles": 1,
           "position": 5,
           "iteration": 0,
-          "httpRequestId": "2816dd24-12a5-4177-8a8f-d203236840fe"
+          "httpRequestId": "88a6d7f5-5f0d-41e3-bab6-cc3935e95e43"
         },
         "item": {
-          "id": "000c7472-939d-4139-bfd5-b1ff4082678b",
+          "id": "aefe80bc-624d-444a-943a-5cca68e472f5",
           "name": "Cantidad negativa",
           "request": {
             "url": {
@@ -2329,14 +2240,14 @@
             {
               "listen": "test",
               "script": {
-                "id": "0c8797d0-8903-463a-b694-71c188d99d47",
+                "id": "ac831fdc-b098-4c9d-8000-a6e11561aca4",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
                   "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                   "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
                 ],
-                "_lastExecutionId": "63512cec-a33b-4453-8842-906324629121"
+                "_lastExecutionId": "1b1e0500-0860-4617-8c3c-e4bffffe51fd"
               }
             }
           ]
@@ -2377,7 +2288,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "3dabadf0-8bef-474e-8aa8-e8966ac2dc78",
+              "value": "dc1ad779-a379-4d19-bdcc-9b32efba24cf",
               "system": true
             },
             {
@@ -2408,7 +2319,7 @@
           }
         },
         "response": {
-          "id": "063b1df8-70c3-4100-9c5b-99c037f922f0",
+          "id": "de040732-7982-4a41-94e2-57b74b0c341f",
           "status": "Bad Request",
           "code": 400,
           "header": [
@@ -2422,7 +2333,7 @@
             },
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 23:18:54 GMT"
+              "value": "Sun, 06 Dec 2026 23:23:04 GMT"
             },
             {
               "key": "Connection",
@@ -2494,7 +2405,7 @@
           "responseTime": 4,
           "responseSize": 56
         },
-        "id": "000c7472-939d-4139-bfd5-b1ff4082678b",
+        "id": "aefe80bc-624d-444a-943a-5cca68e472f5",
         "assertions": [
           {
             "assertion": "HTTP 400",
@@ -2512,15 +2423,15 @@
       },
       {
         "cursor": {
-          "ref": "09a2b370-d977-4972-854a-b42c7032914d",
+          "ref": "8c5e4195-7c09-45d6-8b91-2148c97bd17d",
           "length": 23,
           "cycles": 1,
           "position": 6,
           "iteration": 0,
-          "httpRequestId": "5635657e-4e42-4d07-8362-6dc34353502a"
+          "httpRequestId": "7b314c25-192a-49db-8ad9-e71e2b4bdfa2"
         },
         "item": {
-          "id": "cd3f90a3-cf15-47b8-9b7c-80eae1109fff",
+          "id": "302fa4f9-7517-4ec1-90e1-8d0833e15f92",
           "name": "Libro incompleto",
           "request": {
             "url": {
@@ -2551,14 +2462,14 @@
             {
               "listen": "test",
               "script": {
-                "id": "f34977b8-5977-42f4-ae34-1b9c22c4f2d2",
+                "id": "8411ab4a-bc64-49a9-9192-5405f93b0914",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
                   "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                   "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
                 ],
-                "_lastExecutionId": "35a0481f-9511-4cc0-9e83-744f738da9ad"
+                "_lastExecutionId": "5a5e0fb5-d7ab-426a-ad94-a96e9588860f"
               }
             }
           ]
@@ -2599,7 +2510,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "86589d02-c1c6-40a2-b8bf-c88792c40b1a",
+              "value": "3159888b-c85d-405d-b40b-4ed762b899b7",
               "system": true
             },
             {
@@ -2630,7 +2541,7 @@
           }
         },
         "response": {
-          "id": "8ca69646-4dbd-4902-9c66-c20809bc8a07",
+          "id": "0da5c1ad-7aff-4cf7-a492-908c324edfed",
           "status": "Bad Request",
           "code": 400,
           "header": [
@@ -2644,7 +2555,7 @@
             },
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 23:18:54 GMT"
+              "value": "Sun, 06 Dec 2026 23:23:04 GMT"
             },
             {
               "key": "Connection",
@@ -2707,10 +2618,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 4,
+          "responseTime": 6,
           "responseSize": 50
         },
-        "id": "cd3f90a3-cf15-47b8-9b7c-80eae1109fff",
+        "id": "302fa4f9-7517-4ec1-90e1-8d0833e15f92",
         "assertions": [
           {
             "assertion": "HTTP 400",
@@ -2728,15 +2639,15 @@
       },
       {
         "cursor": {
-          "ref": "31c869b7-e7a1-4dc5-9323-92fdfc79a6cb",
+          "ref": "9d3c6a01-8af2-4748-acda-46ef5280a329",
           "length": 23,
           "cycles": 1,
           "position": 7,
           "iteration": 0,
-          "httpRequestId": "31856bb1-d5f6-40e0-a04f-4420a7edeffb"
+          "httpRequestId": "d7ff578e-0810-49c7-94e3-075537543917"
         },
         "item": {
-          "id": "bd36df65-4c9e-4038-89af-c571e6ca39f6",
+          "id": "100e4b93-70c0-46ff-a899-b68839fae05f",
           "name": "Actualizar libro",
           "request": {
             "url": {
@@ -2768,14 +2679,14 @@
             {
               "listen": "test",
               "script": {
-                "id": "6f34fabb-0b97-4c0d-a080-39eda137d7cc",
+                "id": "40a3e03c-59de-4327-baf3-a2bbac50c9d5",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
                   "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                   "pm.test('Contrato libro',()=>{const j=pm.response.json();['titulo','autor','isbn'].forEach(k=>pm.expect(j[k]).to.be.a('string'));pm.expect(j.id).to.be.a('number');pm.expect(j.cantidadDisponible).to.be.a('number');});"
                 ],
-                "_lastExecutionId": "c3fb8def-ad92-44ad-90c0-bc9568b00ff6"
+                "_lastExecutionId": "db4feb2c-1719-4dcb-a74d-04ce5dd6bda8"
               }
             }
           ]
@@ -2787,7 +2698,7 @@
             "path": [
               "api",
               "libros",
-              "3"
+              "1"
             ],
             "host": [
               "localhost"
@@ -2817,7 +2728,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "08af8bb0-9f86-4c0c-82c9-f7cfb05cc9c6",
+              "value": "8fdcaf1f-7ce2-4136-a608-152eda885ccb",
               "system": true
             },
             {
@@ -2844,11 +2755,11 @@
           "method": "PUT",
           "body": {
             "mode": "raw",
-            "raw": "{\"titulo\":\"Newman\",\"autor\":\"QA\",\"isbn\":\"QA-1796599134334\",\"cantidadDisponible\":1}"
+            "raw": "{\"titulo\":\"Newman\",\"autor\":\"QA\",\"isbn\":\"QA-1796599382689\",\"cantidadDisponible\":1}"
           }
         },
         "response": {
-          "id": "70feb063-e82a-479e-956d-1f00fd249372",
+          "id": "6e12c905-50aa-4732-b0e2-efabff2a6afd",
           "status": "OK",
           "code": 200,
           "header": [
@@ -2862,7 +2773,7 @@
             },
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 23:18:54 GMT"
+              "value": "Sun, 06 Dec 2026 23:23:04 GMT"
             },
             {
               "key": "Keep-Alive",
@@ -2926,12 +2837,12 @@
               53,
               57,
               57,
-              49,
               51,
-              52,
-              51,
-              51,
-              52,
+              56,
+              50,
+              54,
+              56,
+              57,
               34,
               44,
               34,
@@ -2962,15 +2873,15 @@
               100,
               34,
               58,
-              51,
+              49,
               125
             ]
           },
           "cookie": [],
-          "responseTime": 6,
+          "responseTime": 45,
           "responseSize": 88
         },
-        "id": "bd36df65-4c9e-4038-89af-c571e6ca39f6",
+        "id": "100e4b93-70c0-46ff-a899-b68839fae05f",
         "assertions": [
           {
             "assertion": "HTTP 200",
@@ -2988,15 +2899,15 @@
       },
       {
         "cursor": {
-          "ref": "27e738db-376e-4f4b-ae65-cdb017e5b63b",
+          "ref": "69611c06-5369-4fd9-b3c5-a64c1d136a6d",
           "length": 23,
           "cycles": 1,
           "position": 8,
           "iteration": 0,
-          "httpRequestId": "68334308-ceec-4c9d-ad86-58d46fd5365f"
+          "httpRequestId": "9b700a43-873f-4a9d-8ba6-6f952c447e34"
         },
         "item": {
-          "id": "f77b192a-5f83-49c5-a560-9ac547736b9d",
+          "id": "10c360b4-a516-4b87-8eae-91949ea48af2",
           "name": "Actualizar invalido",
           "request": {
             "url": {
@@ -3028,14 +2939,14 @@
             {
               "listen": "test",
               "script": {
-                "id": "b0553d66-ff8f-4df2-9713-48bd4faa9f58",
+                "id": "9fb1b07e-6d5a-4f96-b058-c57667a29d57",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
                   "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                   "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
                 ],
-                "_lastExecutionId": "2f4154ba-4c49-4d93-bc63-a9ac5edc8fcb"
+                "_lastExecutionId": "0636953d-ae57-4327-bbe8-aec547df121b"
               }
             }
           ]
@@ -3047,7 +2958,7 @@
             "path": [
               "api",
               "libros",
-              "3"
+              "1"
             ],
             "host": [
               "localhost"
@@ -3077,7 +2988,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "46da7446-9f7f-41a2-ba86-ee49152562cb",
+              "value": "2077ab5e-2e24-4bca-9b6e-35a3667638f2",
               "system": true
             },
             {
@@ -3104,11 +3015,11 @@
           "method": "PUT",
           "body": {
             "mode": "raw",
-            "raw": "{\"titulo\":\"Newman\",\"autor\":\"QA\",\"isbn\":\"QA-1796599134334\",\"cantidadDisponible\":-1}"
+            "raw": "{\"titulo\":\"Newman\",\"autor\":\"QA\",\"isbn\":\"QA-1796599382689\",\"cantidadDisponible\":-1}"
           }
         },
         "response": {
-          "id": "9c6fb1bc-4ae7-4679-af96-471b6bb15f31",
+          "id": "d8d067b9-1b68-4713-8fca-c9ad145a87fe",
           "status": "Bad Request",
           "code": 400,
           "header": [
@@ -3122,7 +3033,7 @@
             },
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 23:18:55 GMT"
+              "value": "Sun, 06 Dec 2026 23:23:04 GMT"
             },
             {
               "key": "Connection",
@@ -3182,10 +3093,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 4,
+          "responseTime": 21,
           "responseSize": 47
         },
-        "id": "f77b192a-5f83-49c5-a560-9ac547736b9d",
+        "id": "10c360b4-a516-4b87-8eae-91949ea48af2",
         "assertions": [
           {
             "assertion": "HTTP 400",
@@ -3203,15 +3114,15 @@
       },
       {
         "cursor": {
-          "ref": "ec871dd1-efb1-4ae1-a274-a78077a50426",
+          "ref": "51ac711e-212d-499a-9f6c-f52f375c7826",
           "length": 23,
           "cycles": 1,
           "position": 9,
           "iteration": 0,
-          "httpRequestId": "65b5b1aa-2544-4c5e-b1c6-83a84dbbb6bd"
+          "httpRequestId": "912d7f69-b7e3-48df-904a-dfa408cd5282"
         },
         "item": {
-          "id": "280466a3-5795-4a0a-8c5f-d4c6dc720c2c",
+          "id": "2d0e49e0-d089-439f-a880-9e18cc3a2ec3",
           "name": "Crear estudiante",
           "request": {
             "url": {
@@ -3242,7 +3153,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "83f0f09f-1c47-423a-9976-490a4f377fe1",
+                "id": "72d0127d-49e8-4b66-8861-e140d9f12a65",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
@@ -3250,7 +3161,7 @@
                   "pm.collectionVariables.set('estudianteId',pm.response.json().id);",
                   "pm.test('Contrato estudiante',()=>{const j=pm.response.json();pm.expect(j.id).to.be.a('number');['nombre','correo','identificacion'].forEach(k=>pm.expect(j[k]).to.be.a('string'));});"
                 ],
-                "_lastExecutionId": "6d48e8cf-5719-4203-9155-866704e169a8"
+                "_lastExecutionId": "9959ffdb-d0c2-4100-bb7f-6c6ea72f075f"
               }
             }
           ]
@@ -3291,7 +3202,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "36ae3066-542d-45a9-b67a-3aa9b8edf85a",
+              "value": "f0fc96da-dbe3-4a4b-a7bb-d72c48f1cffb",
               "system": true
             },
             {
@@ -3318,11 +3229,11 @@
           "method": "POST",
           "body": {
             "mode": "raw",
-            "raw": "{\"identificacion\":\"QA-1796599134334\",\"nombre\":\"QA\",\"correo\":\"QA-1796599134334@example.com\"}"
+            "raw": "{\"identificacion\":\"QA-1796599382689\",\"nombre\":\"QA\",\"correo\":\"QA-1796599382689@example.com\"}"
           }
         },
         "response": {
-          "id": "79f1669a-1f60-42ba-94fc-74ccd32e15bf",
+          "id": "432f722a-483a-41df-a293-843232b394ad",
           "status": "Created",
           "code": 201,
           "header": [
@@ -3336,7 +3247,7 @@
             },
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 23:18:55 GMT"
+              "value": "Sun, 06 Dec 2026 23:23:04 GMT"
             },
             {
               "key": "Keep-Alive",
@@ -3379,12 +3290,12 @@
               53,
               57,
               57,
-              49,
               51,
-              52,
-              51,
-              51,
-              52,
+              56,
+              50,
+              54,
+              56,
+              57,
               34,
               44,
               34,
@@ -3421,12 +3332,12 @@
               53,
               57,
               57,
-              49,
               51,
-              52,
-              51,
-              51,
-              52,
+              56,
+              50,
+              54,
+              56,
+              57,
               64,
               101,
               120,
@@ -3446,15 +3357,15 @@
               100,
               34,
               58,
-              50,
+              49,
               125
             ]
           },
           "cookie": [],
-          "responseTime": 6,
+          "responseTime": 26,
           "responseSize": 98
         },
-        "id": "280466a3-5795-4a0a-8c5f-d4c6dc720c2c",
+        "id": "2d0e49e0-d089-439f-a880-9e18cc3a2ec3",
         "assertions": [
           {
             "assertion": "HTTP 201",
@@ -3472,15 +3383,15 @@
       },
       {
         "cursor": {
-          "ref": "647e2dfc-e5ce-49f2-ab87-ea59c2eac10d",
+          "ref": "a8771eaf-c121-4910-a955-11b7cd1ce816",
           "length": 23,
           "cycles": 1,
           "position": 10,
           "iteration": 0,
-          "httpRequestId": "f1172c18-9ce6-4287-a7cc-87cefcc7d45e"
+          "httpRequestId": "231bb8eb-cae4-49ec-8ab2-095ecc225483"
         },
         "item": {
-          "id": "f8c63e29-bc67-4117-b1c7-1b173f207dcc",
+          "id": "f12d2c65-2da8-416a-801f-3814acf2c4db",
           "name": "Crear prestamo",
           "request": {
             "url": {
@@ -3511,7 +3422,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "dd80e0c7-ee38-4698-89ff-299cfd7c8888",
+                "id": "b736fc79-9a4c-4136-8926-3547db89bd75",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
@@ -3519,7 +3430,7 @@
                   "pm.collectionVariables.set('prestamoId',pm.response.json().id);",
                   "pm.test('Contrato prestamo',()=>{const j=pm.response.json();pm.expect(j.id).to.be.a('number');pm.expect(j.libro.id).to.be.a('number');pm.expect(j.estudiante.id).to.be.a('number');pm.expect(j.fechaPrestamo).to.be.a('string');});"
                 ],
-                "_lastExecutionId": "1870252b-e843-4fcd-95a2-9148ac7e1a5d"
+                "_lastExecutionId": "a1c127b2-6ba0-4c75-a2c5-82b89e953e90"
               }
             }
           ]
@@ -3560,7 +3471,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "df04f51e-848f-44e9-b9d8-82ae9f439e2d",
+              "value": "eba5b542-df0c-4d95-bf8b-5b43fbba8cb2",
               "system": true
             },
             {
@@ -3587,11 +3498,11 @@
           "method": "POST",
           "body": {
             "mode": "raw",
-            "raw": "{\"libroId\":\"3\",\"estudianteId\":\"2\",\"fechaPrestamo\":\"2026-12-01\",\"fechaVencimiento\":\"2026-12-08\"}"
+            "raw": "{\"libroId\":\"1\",\"estudianteId\":\"1\",\"fechaPrestamo\":\"2026-12-01\",\"fechaVencimiento\":\"2026-12-08\"}"
           }
         },
         "response": {
-          "id": "4ce4d280-0f76-4848-8d64-7fc7ba06663a",
+          "id": "c7582a33-fdc0-4326-aa1f-e96536719198",
           "status": "Created",
           "code": 201,
           "header": [
@@ -3605,7 +3516,7 @@
             },
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 23:18:55 GMT"
+              "value": "Sun, 06 Dec 2026 23:23:04 GMT"
             },
             {
               "key": "Keep-Alive",
@@ -3678,12 +3589,12 @@
               53,
               57,
               57,
-              49,
               51,
-              52,
-              51,
-              51,
-              52,
+              56,
+              50,
+              54,
+              56,
+              57,
               34,
               44,
               34,
@@ -3714,7 +3625,7 @@
               100,
               34,
               58,
-              51,
+              49,
               125,
               44,
               34,
@@ -3759,12 +3670,12 @@
               53,
               57,
               57,
-              49,
               51,
-              52,
-              51,
-              51,
-              52,
+              56,
+              50,
+              54,
+              56,
+              57,
               34,
               44,
               34,
@@ -3801,12 +3712,12 @@
               53,
               57,
               57,
-              49,
               51,
-              52,
-              51,
-              51,
-              52,
+              56,
+              50,
+              54,
+              56,
+              57,
               64,
               101,
               120,
@@ -3826,7 +3737,7 @@
               100,
               34,
               58,
-              50,
+              49,
               125,
               44,
               34,
@@ -3918,15 +3829,15 @@
               100,
               34,
               58,
-              50,
+              49,
               125
             ]
           },
           "cookie": [],
-          "responseTime": 7,
+          "responseTime": 34,
           "responseSize": 301
         },
-        "id": "f8c63e29-bc67-4117-b1c7-1b173f207dcc",
+        "id": "f12d2c65-2da8-416a-801f-3814acf2c4db",
         "assertions": [
           {
             "assertion": "HTTP 201",
@@ -3944,15 +3855,15 @@
       },
       {
         "cursor": {
-          "ref": "4b116ee6-d16c-4f8c-a3c5-9656234dd555",
+          "ref": "eb02596b-e4dc-4d26-9491-8319b42d7785",
           "length": 23,
           "cycles": 1,
           "position": 11,
           "iteration": 0,
-          "httpRequestId": "510a73d2-f888-4d9c-be0e-aaa3cfd1807d"
+          "httpRequestId": "6ac7c963-3454-4ffd-8649-78fef35e2751"
         },
         "item": {
-          "id": "edc4df36-70db-42de-8c03-ddb25401c56b",
+          "id": "eba2398b-acb8-486d-877b-3e5114be8dea",
           "name": "Sin disponibilidad",
           "request": {
             "url": {
@@ -3983,14 +3894,14 @@
             {
               "listen": "test",
               "script": {
-                "id": "ffee3a7a-35b9-406c-a9b9-0ee6bdea32fa",
+                "id": "a433b0b9-5a70-4fec-b240-b857339780b5",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
                   "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                   "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
                 ],
-                "_lastExecutionId": "ea76fda4-a65f-4ee4-bc65-97949dda5236"
+                "_lastExecutionId": "a0abe78e-d471-4c08-b561-364ebfebb61b"
               }
             }
           ]
@@ -4031,7 +3942,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "29fc6245-59e9-4b35-b83b-966a6d51e22c",
+              "value": "5afcff00-9749-445a-acb9-eb3d8b4647d7",
               "system": true
             },
             {
@@ -4058,11 +3969,11 @@
           "method": "POST",
           "body": {
             "mode": "raw",
-            "raw": "{\"libroId\":\"3\",\"estudianteId\":\"2\",\"fechaPrestamo\":\"2026-12-01\",\"fechaVencimiento\":\"2026-12-08\"}"
+            "raw": "{\"libroId\":\"1\",\"estudianteId\":\"1\",\"fechaPrestamo\":\"2026-12-01\",\"fechaVencimiento\":\"2026-12-08\"}"
           }
         },
         "response": {
-          "id": "ee467008-b84c-4957-a69d-f2389277776a",
+          "id": "0d3ac417-bf83-45a8-ac8a-4bc6ecc94f09",
           "status": "Conflict",
           "code": 409,
           "header": [
@@ -4076,7 +3987,7 @@
             },
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 23:18:55 GMT"
+              "value": "Sun, 06 Dec 2026 23:23:04 GMT"
             },
             {
               "key": "Keep-Alive",
@@ -4134,10 +4045,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 5,
+          "responseTime": 8,
           "responseSize": 41
         },
-        "id": "edc4df36-70db-42de-8c03-ddb25401c56b",
+        "id": "eba2398b-acb8-486d-877b-3e5114be8dea",
         "assertions": [
           {
             "assertion": "HTTP 409",
@@ -4155,15 +4066,15 @@
       },
       {
         "cursor": {
-          "ref": "759507e9-fb2a-4a0f-ba13-8b4de160d258",
+          "ref": "021e9976-7bf9-4c9c-b61b-b8a152ad02f3",
           "length": 23,
           "cycles": 1,
           "position": 12,
           "iteration": 0,
-          "httpRequestId": "8f4285e3-f991-4588-817d-0f13a24715e0"
+          "httpRequestId": "a0768a50-f1cf-4e6b-b168-ce0ef9df43c9"
         },
         "item": {
-          "id": "7b4891e3-1170-465e-91de-d9bfa6ecdec9",
+          "id": "9d3b9bd9-a87a-42a3-8bd0-8745e46ec021",
           "name": "Listar prestamos",
           "request": {
             "url": {
@@ -4184,13 +4095,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "add6cde5-4add-4907-bad3-e134e328a9eb",
+                "id": "cd1d17ad-86b4-470d-b121-834ffec5a34f",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
                   "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('array');});"
                 ],
-                "_lastExecutionId": "c3d08363-9fe6-464e-b0b2-aecd8c32552f"
+                "_lastExecutionId": "92a9c456-0289-427f-ace7-94257f3fd566"
               }
             }
           ]
@@ -4227,7 +4138,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "befdf593-c632-4b86-89a7-59ba622e0777",
+              "value": "d086ce3d-4431-462f-884a-598b540c1d91",
               "system": true
             },
             {
@@ -4249,7 +4160,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "663f7892-cf58-4470-a43d-0acb14d059aa",
+          "id": "5282800f-4311-4743-b5d7-7a4d5502469f",
           "status": "OK",
           "code": 200,
           "header": [
@@ -4259,11 +4170,11 @@
             },
             {
               "key": "Content-Length",
-              "value": "613"
+              "value": "303"
             },
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 23:18:55 GMT"
+              "value": "Sun, 06 Dec 2026 23:23:04 GMT"
             },
             {
               "key": "Keep-Alive",
@@ -4337,12 +4248,12 @@
               53,
               57,
               57,
-              49,
-              49,
-              55,
               51,
-              48,
-              48,
+              56,
+              50,
+              54,
+              56,
+              57,
               34,
               44,
               34,
@@ -4366,7 +4277,7 @@
               101,
               34,
               58,
-              49,
+              48,
               44,
               34,
               105,
@@ -4418,12 +4329,12 @@
               53,
               57,
               57,
-              49,
-              49,
-              55,
               51,
-              48,
-              48,
+              56,
+              50,
+              54,
+              56,
+              57,
               34,
               44,
               34,
@@ -4460,12 +4371,12 @@
               53,
               57,
               57,
-              49,
-              49,
-              55,
               51,
-              48,
-              48,
+              56,
+              50,
+              54,
+              56,
+              57,
               64,
               101,
               120,
@@ -4567,316 +4478,6 @@
               110,
               34,
               58,
-              34,
-              50,
-              48,
-              50,
-              54,
-              45,
-              49,
-              50,
-              45,
-              49,
-              48,
-              34,
-              44,
-              34,
-              105,
-              100,
-              34,
-              58,
-              49,
-              125,
-              44,
-              123,
-              34,
-              108,
-              105,
-              98,
-              114,
-              111,
-              34,
-              58,
-              123,
-              34,
-              116,
-              105,
-              116,
-              117,
-              108,
-              111,
-              34,
-              58,
-              34,
-              78,
-              101,
-              119,
-              109,
-              97,
-              110,
-              34,
-              44,
-              34,
-              97,
-              117,
-              116,
-              111,
-              114,
-              34,
-              58,
-              34,
-              81,
-              65,
-              34,
-              44,
-              34,
-              105,
-              115,
-              98,
-              110,
-              34,
-              58,
-              34,
-              81,
-              65,
-              45,
-              49,
-              55,
-              57,
-              54,
-              53,
-              57,
-              57,
-              49,
-              51,
-              52,
-              51,
-              51,
-              52,
-              34,
-              44,
-              34,
-              99,
-              97,
-              110,
-              116,
-              105,
-              100,
-              97,
-              100,
-              68,
-              105,
-              115,
-              112,
-              111,
-              110,
-              105,
-              98,
-              108,
-              101,
-              34,
-              58,
-              48,
-              44,
-              34,
-              105,
-              100,
-              34,
-              58,
-              51,
-              125,
-              44,
-              34,
-              101,
-              115,
-              116,
-              117,
-              100,
-              105,
-              97,
-              110,
-              116,
-              101,
-              34,
-              58,
-              123,
-              34,
-              105,
-              100,
-              101,
-              110,
-              116,
-              105,
-              102,
-              105,
-              99,
-              97,
-              99,
-              105,
-              111,
-              110,
-              34,
-              58,
-              34,
-              81,
-              65,
-              45,
-              49,
-              55,
-              57,
-              54,
-              53,
-              57,
-              57,
-              49,
-              51,
-              52,
-              51,
-              51,
-              52,
-              34,
-              44,
-              34,
-              110,
-              111,
-              109,
-              98,
-              114,
-              101,
-              34,
-              58,
-              34,
-              81,
-              65,
-              34,
-              44,
-              34,
-              99,
-              111,
-              114,
-              114,
-              101,
-              111,
-              34,
-              58,
-              34,
-              81,
-              65,
-              45,
-              49,
-              55,
-              57,
-              54,
-              53,
-              57,
-              57,
-              49,
-              51,
-              52,
-              51,
-              51,
-              52,
-              64,
-              101,
-              120,
-              97,
-              109,
-              112,
-              108,
-              101,
-              46,
-              99,
-              111,
-              109,
-              34,
-              44,
-              34,
-              105,
-              100,
-              34,
-              58,
-              50,
-              125,
-              44,
-              34,
-              102,
-              101,
-              99,
-              104,
-              97,
-              80,
-              114,
-              101,
-              115,
-              116,
-              97,
-              109,
-              111,
-              34,
-              58,
-              34,
-              50,
-              48,
-              50,
-              54,
-              45,
-              49,
-              50,
-              45,
-              48,
-              49,
-              34,
-              44,
-              34,
-              102,
-              101,
-              99,
-              104,
-              97,
-              86,
-              101,
-              110,
-              99,
-              105,
-              109,
-              105,
-              101,
-              110,
-              116,
-              111,
-              34,
-              58,
-              34,
-              50,
-              48,
-              50,
-              54,
-              45,
-              49,
-              50,
-              45,
-              48,
-              56,
-              34,
-              44,
-              34,
-              102,
-              101,
-              99,
-              104,
-              97,
-              68,
-              101,
-              118,
-              111,
-              108,
-              117,
-              99,
-              105,
-              111,
-              110,
-              34,
-              58,
               110,
               117,
               108,
@@ -4887,16 +4488,16 @@
               100,
               34,
               58,
-              50,
+              49,
               125,
               93
             ]
           },
           "cookie": [],
-          "responseTime": 6,
-          "responseSize": 613
+          "responseTime": 11,
+          "responseSize": 303
         },
-        "id": "7b4891e3-1170-465e-91de-d9bfa6ecdec9",
+        "id": "9d3b9bd9-a87a-42a3-8bd0-8745e46ec021",
         "assertions": [
           {
             "assertion": "HTTP 200",
@@ -4910,15 +4511,15 @@
       },
       {
         "cursor": {
-          "ref": "423fc99e-aaae-4ebe-b0cf-3c9b3ea828f3",
+          "ref": "a7495b2e-df75-46d3-a21e-5047d5b35dfe",
           "length": 23,
           "cycles": 1,
           "position": 13,
           "iteration": 0,
-          "httpRequestId": "c989484a-56df-4196-b6af-ef8d0b2f060d"
+          "httpRequestId": "ab03f01f-bbfa-414b-b2ca-9c0a0722f28d"
         },
         "item": {
-          "id": "f6fe5ce7-8b5c-48d6-b941-1c79f48897f8",
+          "id": "d8316b0f-451d-4cab-91ce-0f708c967d46",
           "name": "Consultar prestamo",
           "request": {
             "url": {
@@ -4940,14 +4541,14 @@
             {
               "listen": "test",
               "script": {
-                "id": "00411b15-0453-431a-b9df-a4997984c8fb",
+                "id": "3adc7c18-0edc-4a91-a493-f54450bebd6f",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
                   "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                   "pm.test('Contrato prestamo',()=>{const j=pm.response.json();pm.expect(j.id).to.be.a('number');pm.expect(j.libro.id).to.be.a('number');pm.expect(j.estudiante.id).to.be.a('number');pm.expect(j.fechaPrestamo).to.be.a('string');});"
                 ],
-                "_lastExecutionId": "69df74cd-ca23-4e6e-a2c6-a1832025ba8b"
+                "_lastExecutionId": "fc1b4a8f-d2bf-4f89-9abd-ec52d654b803"
               }
             }
           ]
@@ -4959,7 +4560,7 @@
             "path": [
               "api",
               "prestamos",
-              "2"
+              "1"
             ],
             "host": [
               "localhost"
@@ -4985,7 +4586,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "3eda5de3-971e-4b73-9cc9-d805d6b1f876",
+              "value": "f0e21d81-bf87-400f-a445-b1bd1b89ccb9",
               "system": true
             },
             {
@@ -5007,7 +4608,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "04987ac3-1dcb-4f7d-bc16-e1440c645f66",
+          "id": "74cc31bb-27df-4068-852d-5aa73b9fc619",
           "status": "OK",
           "code": 200,
           "header": [
@@ -5021,7 +4622,7 @@
             },
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 23:18:55 GMT"
+              "value": "Sun, 06 Dec 2026 23:23:04 GMT"
             },
             {
               "key": "Keep-Alive",
@@ -5094,12 +4695,12 @@
               53,
               57,
               57,
-              49,
               51,
-              52,
-              51,
-              51,
-              52,
+              56,
+              50,
+              54,
+              56,
+              57,
               34,
               44,
               34,
@@ -5130,7 +4731,7 @@
               100,
               34,
               58,
-              51,
+              49,
               125,
               44,
               34,
@@ -5175,12 +4776,12 @@
               53,
               57,
               57,
-              49,
               51,
-              52,
-              51,
-              51,
-              52,
+              56,
+              50,
+              54,
+              56,
+              57,
               34,
               44,
               34,
@@ -5217,12 +4818,12 @@
               53,
               57,
               57,
-              49,
               51,
-              52,
-              51,
-              51,
-              52,
+              56,
+              50,
+              54,
+              56,
+              57,
               64,
               101,
               120,
@@ -5242,7 +4843,7 @@
               100,
               34,
               58,
-              50,
+              49,
               125,
               44,
               34,
@@ -5334,15 +4935,15 @@
               100,
               34,
               58,
-              50,
+              49,
               125
             ]
           },
           "cookie": [],
-          "responseTime": 4,
+          "responseTime": 9,
           "responseSize": 301
         },
-        "id": "f6fe5ce7-8b5c-48d6-b941-1c79f48897f8",
+        "id": "d8316b0f-451d-4cab-91ce-0f708c967d46",
         "assertions": [
           {
             "assertion": "HTTP 200",
@@ -5360,15 +4961,15 @@
       },
       {
         "cursor": {
-          "ref": "1dcbeefc-306f-44e2-a26f-d973696f1206",
+          "ref": "8ebad20c-3081-4714-84ab-26a4c607e0f1",
           "length": 23,
           "cycles": 1,
           "position": 14,
           "iteration": 0,
-          "httpRequestId": "6aff9e36-2737-4c19-b5d7-a890d34af2b9"
+          "httpRequestId": "3af513dc-69f9-42e8-bf97-bdfbacf5e00f"
         },
         "item": {
-          "id": "413f3615-2aa3-4043-839b-6a178bf9fa2d",
+          "id": "663d26c1-8225-487e-a5b6-15836bbcc2c3",
           "name": "Multa tardia",
           "request": {
             "url": {
@@ -5396,14 +4997,14 @@
             {
               "listen": "test",
               "script": {
-                "id": "527e525a-c520-4a14-8b0b-a56a3721b321",
+                "id": "f080a01e-ef0a-404f-b478-a7ab37750c83",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
                   "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                   "pm.test('Multa exacta',()=>pm.expect(pm.response.json().multa).to.eql(4000));"
                 ],
-                "_lastExecutionId": "30a7bcd2-193d-4b94-912c-ec0c4523de8e"
+                "_lastExecutionId": "3ff9c286-3c51-4a37-a814-1082084f6b49"
               }
             }
           ]
@@ -5415,7 +5016,7 @@
             "path": [
               "api",
               "prestamos",
-              "2",
+              "1",
               "multa"
             ],
             "host": [
@@ -5447,7 +5048,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "338f0d51-043c-402f-b07d-15934eb26283",
+              "value": "2b62db44-68bd-4442-927a-0b30d3791acb",
               "system": true
             },
             {
@@ -5469,7 +5070,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "f3ad09eb-cc5d-470f-ac03-738cf8c0832a",
+          "id": "21d6ad06-a12f-42cf-9d78-97c7673dd28a",
           "status": "OK",
           "code": 200,
           "header": [
@@ -5483,7 +5084,7 @@
             },
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 23:18:55 GMT"
+              "value": "Sun, 06 Dec 2026 23:23:04 GMT"
             },
             {
               "key": "Keep-Alive",
@@ -5514,10 +5115,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 4,
+          "responseTime": 9,
           "responseSize": 14
         },
-        "id": "413f3615-2aa3-4043-839b-6a178bf9fa2d",
+        "id": "663d26c1-8225-487e-a5b6-15836bbcc2c3",
         "assertions": [
           {
             "assertion": "HTTP 200",
@@ -5535,15 +5136,15 @@
       },
       {
         "cursor": {
-          "ref": "58dea3e2-ec34-415e-b6fc-576dce6d7e59",
+          "ref": "169d5c98-136d-444e-a8c0-8332464a536e",
           "length": 23,
           "cycles": 1,
           "position": 15,
           "iteration": 0,
-          "httpRequestId": "b61c51fa-7f31-413c-aef9-bb2a8da6163e"
+          "httpRequestId": "d37f04c2-e3a8-4689-a9b9-5e9feff23abe"
         },
         "item": {
-          "id": "d8fd2d0b-0f50-42ff-9f71-1972838a3f5d",
+          "id": "b196dae6-3169-477d-8ae8-b7970c2d42ef",
           "name": "Multa a tiempo",
           "request": {
             "url": {
@@ -5571,14 +5172,14 @@
             {
               "listen": "test",
               "script": {
-                "id": "2c1a3738-4930-47a8-bbc4-4cfe20c030ad",
+                "id": "6bedb1c5-2160-4858-9257-a17171c3bac5",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
                   "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                   "pm.test('Multa exacta',()=>pm.expect(pm.response.json().multa).to.eql(0));"
                 ],
-                "_lastExecutionId": "27704dfc-1df8-4c8d-a1c0-dd2136bebece"
+                "_lastExecutionId": "293f1b39-d6fa-4cea-86cf-65dd841716d9"
               }
             }
           ]
@@ -5590,7 +5191,7 @@
             "path": [
               "api",
               "prestamos",
-              "2",
+              "1",
               "multa"
             ],
             "host": [
@@ -5622,7 +5223,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "a21b6ccc-06cf-4705-99c8-5aae939e8ba9",
+              "value": "8b990ec0-8412-4fad-b5d5-da5d08b19647",
               "system": true
             },
             {
@@ -5644,7 +5245,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "e52a6f5f-f0bf-4ce9-9dd4-aa963faf93ab",
+          "id": "f77d5618-dd21-4e36-b827-7db26179c191",
           "status": "OK",
           "code": 200,
           "header": [
@@ -5658,7 +5259,7 @@
             },
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 23:18:55 GMT"
+              "value": "Sun, 06 Dec 2026 23:23:05 GMT"
             },
             {
               "key": "Keep-Alive",
@@ -5686,10 +5287,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 4,
+          "responseTime": 5,
           "responseSize": 11
         },
-        "id": "d8fd2d0b-0f50-42ff-9f71-1972838a3f5d",
+        "id": "b196dae6-3169-477d-8ae8-b7970c2d42ef",
         "assertions": [
           {
             "assertion": "HTTP 200",
@@ -5707,15 +5308,15 @@
       },
       {
         "cursor": {
-          "ref": "8c0da352-2d8b-4d47-a49e-74e93538e2fc",
+          "ref": "fe5f5f83-a604-4a01-a715-869674052172",
           "length": 23,
           "cycles": 1,
           "position": 16,
           "iteration": 0,
-          "httpRequestId": "e1121d24-dbe8-4b87-906d-6a8f22556fa4"
+          "httpRequestId": "ee220bcb-b10b-4481-9a02-abcf8cd7530c"
         },
         "item": {
-          "id": "853afc9d-a9f9-45af-b772-b2ec2c8be5de",
+          "id": "fc015676-589d-4b91-92e2-43e0a563fe6a",
           "name": "Devolver",
           "request": {
             "url": {
@@ -5743,13 +5344,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "11085113-a5e1-4fd6-bc02-5190773813dd",
+                "id": "673dc41a-3826-478e-9d5a-2b3a133b68f7",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
                   "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});"
                 ],
-                "_lastExecutionId": "fc1cef8c-355a-4572-8e8d-7e83bf4a3015"
+                "_lastExecutionId": "aa7a6cec-2410-4e41-8cda-4657fa45fa5d"
               }
             }
           ]
@@ -5761,7 +5362,7 @@
             "path": [
               "api",
               "prestamos",
-              "2",
+              "1",
               "devolucion"
             ],
             "host": [
@@ -5793,7 +5394,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "00e547df-4b91-4794-ad04-ca6d0588adb3",
+              "value": "89c74fc5-a3ec-460f-a177-5d044c944cbb",
               "system": true
             },
             {
@@ -5820,7 +5421,7 @@
           "method": "PUT"
         },
         "response": {
-          "id": "fa24c11d-dd0e-4ebe-a5dd-b1e8febd6af5",
+          "id": "5324aeb2-47eb-446e-8f80-cb64a0822a4a",
           "status": "OK",
           "code": 200,
           "header": [
@@ -5834,7 +5435,7 @@
             },
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 23:18:55 GMT"
+              "value": "Sun, 06 Dec 2026 23:23:05 GMT"
             },
             {
               "key": "Keep-Alive",
@@ -5907,12 +5508,12 @@
               53,
               57,
               57,
-              49,
               51,
-              52,
-              51,
-              51,
-              52,
+              56,
+              50,
+              54,
+              56,
+              57,
               34,
               44,
               34,
@@ -5943,7 +5544,7 @@
               100,
               34,
               58,
-              51,
+              49,
               125,
               44,
               34,
@@ -5988,12 +5589,12 @@
               53,
               57,
               57,
-              49,
               51,
-              52,
-              51,
-              51,
-              52,
+              56,
+              50,
+              54,
+              56,
+              57,
               34,
               44,
               34,
@@ -6030,12 +5631,12 @@
               53,
               57,
               57,
-              49,
               51,
-              52,
-              51,
-              51,
-              52,
+              56,
+              50,
+              54,
+              56,
+              57,
               64,
               101,
               120,
@@ -6055,7 +5656,7 @@
               100,
               34,
               58,
-              50,
+              49,
               125,
               44,
               34,
@@ -6155,15 +5756,15 @@
               100,
               34,
               58,
-              50,
+              49,
               125
             ]
           },
           "cookie": [],
-          "responseTime": 5,
+          "responseTime": 7,
           "responseSize": 309
         },
-        "id": "853afc9d-a9f9-45af-b772-b2ec2c8be5de",
+        "id": "fc015676-589d-4b91-92e2-43e0a563fe6a",
         "assertions": [
           {
             "assertion": "HTTP 200",
@@ -6177,15 +5778,15 @@
       },
       {
         "cursor": {
-          "ref": "06746359-c2ea-4350-b224-4f35fd788e18",
+          "ref": "5b360c9e-6bf7-4fdc-bf3f-fc05dc1b8ead",
           "length": 23,
           "cycles": 1,
           "position": 17,
           "iteration": 0,
-          "httpRequestId": "bbef4e19-0711-4c44-9372-afde3cc670ec"
+          "httpRequestId": "d7e4bd52-af5f-49af-8f55-02edb279d151"
         },
         "item": {
-          "id": "f677d52a-3243-43db-9251-214d91ac9b1f",
+          "id": "aaf2ff1f-bb14-4b0d-93db-80a3c20e9fda",
           "name": "Devolucion duplicada",
           "request": {
             "url": {
@@ -6213,14 +5814,14 @@
             {
               "listen": "test",
               "script": {
-                "id": "8c7a0898-4118-4aba-9db6-7e07d6cf7673",
+                "id": "e4967c63-dd50-4ba8-b7b7-a176b8be5888",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
                   "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                   "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
                 ],
-                "_lastExecutionId": "8bc536f5-0bc2-4b79-8a84-5d1fe4998658"
+                "_lastExecutionId": "f1d00242-fec8-441e-ab8a-e68284886f8d"
               }
             }
           ]
@@ -6232,7 +5833,7 @@
             "path": [
               "api",
               "prestamos",
-              "2",
+              "1",
               "devolucion"
             ],
             "host": [
@@ -6264,7 +5865,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "6e1c6bc9-d492-4dc7-9e39-f611e01fa54e",
+              "value": "f5377648-6c27-4b7f-8477-da0f46d3e3d4",
               "system": true
             },
             {
@@ -6291,7 +5892,7 @@
           "method": "PUT"
         },
         "response": {
-          "id": "0f675681-662a-4593-9136-eac3074ff359",
+          "id": "8fc389dc-ccec-4e61-99c2-0b5d4569411c",
           "status": "Conflict",
           "code": 409,
           "header": [
@@ -6305,7 +5906,7 @@
             },
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 23:18:55 GMT"
+              "value": "Sun, 06 Dec 2026 23:23:05 GMT"
             },
             {
               "key": "Keep-Alive",
@@ -6364,7 +5965,7 @@
           "responseTime": 5,
           "responseSize": 39
         },
-        "id": "f677d52a-3243-43db-9251-214d91ac9b1f",
+        "id": "aaf2ff1f-bb14-4b0d-93db-80a3c20e9fda",
         "assertions": [
           {
             "assertion": "HTTP 409",
@@ -6382,15 +5983,15 @@
       },
       {
         "cursor": {
-          "ref": "d05aa794-840c-4fec-baa5-842a44dd5c7f",
+          "ref": "2e826648-372a-4507-b057-d3bdf2a2d7ed",
           "length": 23,
           "cycles": 1,
           "position": 18,
           "iteration": 0,
-          "httpRequestId": "2c861297-9dea-47ad-a7ac-cbea544f4b48"
+          "httpRequestId": "2040ea8b-1755-4f35-b1ab-2c6969d41ace"
         },
         "item": {
-          "id": "07a6cdd4-70d0-46e0-a974-2c89d68375dc",
+          "id": "9fd75c97-f4b0-424f-a43c-1fb4b4968123",
           "name": "Prestamo incompleto",
           "request": {
             "url": {
@@ -6421,14 +6022,14 @@
             {
               "listen": "test",
               "script": {
-                "id": "9e467508-0b95-4d3f-8e47-adc713579818",
+                "id": "8c8521a6-570d-44e2-b21a-c7075543a3e5",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
                   "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                   "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
                 ],
-                "_lastExecutionId": "e20aa23c-b28c-4a20-88e1-0a2b9554a5d9"
+                "_lastExecutionId": "818df697-4ec8-4460-9dae-2291f9bdacf5"
               }
             }
           ]
@@ -6469,7 +6070,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "d9e7fd8e-0576-41a6-a322-2c66a7749758",
+              "value": "ed5c2bb3-657a-400a-8528-013a8e52a35a",
               "system": true
             },
             {
@@ -6500,7 +6101,7 @@
           }
         },
         "response": {
-          "id": "b14237ea-79d2-48d4-9791-887eda74611b",
+          "id": "a86e35d7-27d7-472d-81ee-94f59c23cfbb",
           "status": "Bad Request",
           "code": 400,
           "header": [
@@ -6514,7 +6115,7 @@
             },
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 23:18:55 GMT"
+              "value": "Sun, 06 Dec 2026 23:23:05 GMT"
             },
             {
               "key": "Connection",
@@ -6574,10 +6175,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 3,
+          "responseTime": 4,
           "responseSize": 47
         },
-        "id": "07a6cdd4-70d0-46e0-a974-2c89d68375dc",
+        "id": "9fd75c97-f4b0-424f-a43c-1fb4b4968123",
         "assertions": [
           {
             "assertion": "HTTP 400",
@@ -6595,15 +6196,15 @@
       },
       {
         "cursor": {
-          "ref": "8228a3d0-c96a-4e47-95c9-13c05ae66ffb",
+          "ref": "03e2e3a2-505f-459e-b1e9-09dc3912ca55",
           "length": 23,
           "cycles": 1,
           "position": 19,
           "iteration": 0,
-          "httpRequestId": "1d3b2606-9aeb-405a-a3ad-2d21e9898de2"
+          "httpRequestId": "243b6ce4-a86f-4f5e-b685-7736cd3ee205"
         },
         "item": {
-          "id": "fe87f7df-e979-4c85-b2fa-7d1d5e142b4c",
+          "id": "dc169fb4-daf9-4a80-ba50-848d04108aa7",
           "name": "Integridad libro",
           "request": {
             "url": {
@@ -6625,14 +6226,14 @@
             {
               "listen": "test",
               "script": {
-                "id": "c97ca431-39d1-4bc9-8975-5a5d15170ba4",
+                "id": "ca9275b6-72f0-42b1-93e3-36a4800d7f56",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
                   "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                   "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
                 ],
-                "_lastExecutionId": "2827b770-1e80-4985-b01e-4dc89dd6384e"
+                "_lastExecutionId": "3a1ef536-3eb9-44cd-979e-c4aaf8326fae"
               }
             }
           ]
@@ -6644,7 +6245,7 @@
             "path": [
               "api",
               "libros",
-              "3"
+              "1"
             ],
             "host": [
               "localhost"
@@ -6670,7 +6271,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "1d5265cd-1406-4092-ac78-e52ad4bf18fe",
+              "value": "0cf1ddda-a9c7-4e7e-82ef-28ca451c0823",
               "system": true
             },
             {
@@ -6692,7 +6293,7 @@
           "method": "DELETE"
         },
         "response": {
-          "id": "b8e09106-0cc3-4dbb-b15f-e5b82d01895b",
+          "id": "6999edce-c99b-43dd-9cbb-e089c1b021a6",
           "status": "Conflict",
           "code": 409,
           "header": [
@@ -6706,7 +6307,7 @@
             },
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 23:18:56 GMT"
+              "value": "Sun, 06 Dec 2026 23:23:05 GMT"
             },
             {
               "key": "Keep-Alive",
@@ -6780,10 +6381,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 6,
+          "responseTime": 17,
           "responseSize": 57
         },
-        "id": "fe87f7df-e979-4c85-b2fa-7d1d5e142b4c",
+        "id": "dc169fb4-daf9-4a80-ba50-848d04108aa7",
         "assertions": [
           {
             "assertion": "HTTP 409",
@@ -6801,15 +6402,15 @@
       },
       {
         "cursor": {
-          "ref": "f4d51cf6-7a4f-4ec5-91b3-95c6ea42b17a",
+          "ref": "961122d7-de4f-4190-8360-e7bd50d86bcd",
           "length": 23,
           "cycles": 1,
           "position": 20,
           "iteration": 0,
-          "httpRequestId": "60831b2f-8da8-47da-bf7b-434b2e3bd1bc"
+          "httpRequestId": "5c0db0d6-3b06-49b8-a591-460a4f4f13a7"
         },
         "item": {
-          "id": "a4b52f21-dd4f-4de0-9235-eb174398be6d",
+          "id": "862523cd-2e5f-4fa5-9812-c9cc4367f4f3",
           "name": "Estudiante invalido",
           "request": {
             "url": {
@@ -6840,14 +6441,14 @@
             {
               "listen": "test",
               "script": {
-                "id": "832ee138-c056-4436-986d-a48cbd3851b2",
+                "id": "5019aed9-3ceb-42bd-8a31-d360bf23ce6b",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
                   "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
                   "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
                 ],
-                "_lastExecutionId": "972b4796-d7b1-4b7a-a28c-9cc406e63fed"
+                "_lastExecutionId": "faa74597-e391-40da-a0d7-603aebf5c687"
               }
             }
           ]
@@ -6888,7 +6489,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "ca50f98f-804c-4abe-8592-efedd2873e80",
+              "value": "97fe33e9-260e-4dcc-8e42-ad1e655cbb56",
               "system": true
             },
             {
@@ -6919,7 +6520,7 @@
           }
         },
         "response": {
-          "id": "ecdf3aea-dd3f-4c30-82e8-8e8f247737b2",
+          "id": "e68e393a-78d4-4aed-b533-8e7c417cd468",
           "status": "Bad Request",
           "code": 400,
           "header": [
@@ -6933,7 +6534,7 @@
             },
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 23:18:56 GMT"
+              "value": "Sun, 06 Dec 2026 23:23:05 GMT"
             },
             {
               "key": "Connection",
@@ -6993,10 +6594,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 3,
+          "responseTime": 4,
           "responseSize": 47
         },
-        "id": "a4b52f21-dd4f-4de0-9235-eb174398be6d",
+        "id": "862523cd-2e5f-4fa5-9812-c9cc4367f4f3",
         "assertions": [
           {
             "assertion": "HTTP 400",
@@ -7014,15 +6615,15 @@
       },
       {
         "cursor": {
-          "ref": "809d2f0d-4dbd-4d9b-aecf-74ab29b61109",
+          "ref": "5ad3a510-83de-44fb-9066-7024e8c9b6be",
           "length": 23,
           "cycles": 1,
           "position": 21,
           "iteration": 0,
-          "httpRequestId": "97ee45ae-8dbb-4c47-93fb-c7137c5fee5d"
+          "httpRequestId": "cd778b58-b23f-481b-9943-748d8d4e761f"
         },
         "item": {
-          "id": "e7aaf9d6-8893-4074-ae21-d99b59b22533",
+          "id": "385dded2-1847-4b2f-a3d0-6de50b0d23ae",
           "name": "Crear libro eliminable",
           "request": {
             "url": {
@@ -7053,7 +6654,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "1af382d6-12e7-43ea-926a-41da449ffb1e",
+                "id": "62779e21-5e4f-4f3c-9b24-56cd0dd8701e",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
@@ -7061,7 +6662,7 @@
                   "pm.collectionVariables.set('eliminarId',pm.response.json().id);",
                   "pm.test('Contrato libro',()=>{const j=pm.response.json();['titulo','autor','isbn'].forEach(k=>pm.expect(j[k]).to.be.a('string'));pm.expect(j.id).to.be.a('number');pm.expect(j.cantidadDisponible).to.be.a('number');});"
                 ],
-                "_lastExecutionId": "05fc8f64-4234-4044-98e1-7e3e980ccdf4"
+                "_lastExecutionId": "5d23dd71-db03-4277-9bea-910d18d9b519"
               }
             }
           ]
@@ -7102,7 +6703,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "d217a1d2-7de1-4ce1-b68a-41e244761afd",
+              "value": "3e182638-66f1-41f8-86f3-3f7380688377",
               "system": true
             },
             {
@@ -7129,11 +6730,11 @@
           "method": "POST",
           "body": {
             "mode": "raw",
-            "raw": "{\"titulo\":\"Newman\",\"autor\":\"QA\",\"isbn\":\"QA-1796599134334-delete\",\"cantidadDisponible\":1}"
+            "raw": "{\"titulo\":\"Newman\",\"autor\":\"QA\",\"isbn\":\"QA-1796599382689-delete\",\"cantidadDisponible\":1}"
           }
         },
         "response": {
-          "id": "20d9ae2f-2ad4-4e45-a644-576126c31f52",
+          "id": "7d8d4505-7a55-46bd-8550-99bdeef671b6",
           "status": "Created",
           "code": 201,
           "header": [
@@ -7147,7 +6748,7 @@
             },
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 23:18:56 GMT"
+              "value": "Sun, 06 Dec 2026 23:23:05 GMT"
             },
             {
               "key": "Keep-Alive",
@@ -7211,12 +6812,12 @@
               53,
               57,
               57,
-              49,
               51,
-              52,
-              51,
-              51,
-              52,
+              56,
+              50,
+              54,
+              56,
+              57,
               45,
               100,
               101,
@@ -7254,15 +6855,15 @@
               100,
               34,
               58,
-              52,
+              50,
               125
             ]
           },
           "cookie": [],
-          "responseTime": 6,
+          "responseTime": 7,
           "responseSize": 95
         },
-        "id": "e7aaf9d6-8893-4074-ae21-d99b59b22533",
+        "id": "385dded2-1847-4b2f-a3d0-6de50b0d23ae",
         "assertions": [
           {
             "assertion": "HTTP 201",
@@ -7280,15 +6881,15 @@
       },
       {
         "cursor": {
-          "ref": "441a0a7d-e380-4297-972d-152d032f080f",
+          "ref": "eb54e887-4abd-4041-a3e9-c6e3fe3a29cd",
           "length": 23,
           "cycles": 1,
           "position": 22,
           "iteration": 0,
-          "httpRequestId": "f8146607-5061-469a-9679-d4dbb4f60d74"
+          "httpRequestId": "c3d18b76-35d3-47f7-912e-5d7dbf159c16"
         },
         "item": {
-          "id": "e2b1388f-6109-4b08-b319-b1cca648343c",
+          "id": "d9ec36bf-c7d8-4758-a4f2-3cd72148806c",
           "name": "Eliminar libro",
           "request": {
             "url": {
@@ -7310,13 +6911,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "99add194-e88c-4e98-8661-315f4899aebd",
+                "id": "897de5e3-51ed-42ca-8c29-b83251b60fcb",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 204',()=>pm.response.to.have.status(204));",
                   "pm.test('Sin cuerpo',()=>pm.expect(pm.response.text()).to.eql(''));"
                 ],
-                "_lastExecutionId": "33bb1e38-dc11-4944-bc17-3a33f081f0c1"
+                "_lastExecutionId": "ac687021-eddd-48df-b437-d49ec8a04a7a"
               }
             }
           ]
@@ -7328,7 +6929,7 @@
             "path": [
               "api",
               "libros",
-              "4"
+              "2"
             ],
             "host": [
               "localhost"
@@ -7354,7 +6955,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "7f213ad1-6e63-4839-a692-c6ddab886ec1",
+              "value": "c67c7be8-74fb-4237-8eea-7d8cb21f3eb4",
               "system": true
             },
             {
@@ -7376,13 +6977,13 @@
           "method": "DELETE"
         },
         "response": {
-          "id": "ac0f8810-882d-44d3-b043-fc85236c55e1",
+          "id": "81438f02-f964-4390-9f49-136f9787a8cb",
           "status": "No Content",
           "code": 204,
           "header": [
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 23:18:56 GMT"
+              "value": "Sun, 06 Dec 2026 23:23:05 GMT"
             },
             {
               "key": "Keep-Alive",
@@ -7398,10 +6999,10 @@
             "data": []
           },
           "cookie": [],
-          "responseTime": 4,
+          "responseTime": 6,
           "responseSize": 0
         },
-        "id": "e2b1388f-6109-4b08-b319-b1cca648343c",
+        "id": "d9ec36bf-c7d8-4758-a4f2-3cd72148806c",
         "assertions": [
           {
             "assertion": "HTTP 204",
@@ -7415,7 +7016,7 @@
       }
     ],
     "transfers": {
-      "responseTotal": 2671
+      "responseTotal": 2272
     },
     "failures": [],
     "error": null
