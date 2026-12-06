@@ -1,0 +1,25 @@
+﻿{
+    "total_count":  1,
+    "artifacts":  [
+                      {
+                          "id":  16015717966,
+                          "node_id":  "MDg6QXJ0aWZhY3QxNjAxNTcxNzk2Ng==",
+                          "name":  "quality-reports",
+                          "size_in_bytes":  298199,
+                          "url":  "https://api.github.com/repos/Niikolas970/bibliouni/actions/artifacts/16015717966",
+                          "archive_download_url":  "https://api.github.com/repos/Niikolas970/bibliouni/actions/artifacts/16015717966/zip",
+                          "expired":  false,
+                          "digest":  "sha256:1d69d1f1f1826d601022856cef016bc240e2ae6c90e59d394f7b82c7a4615a3c",
+                          "created_at":  "2026-12-06T23:33:10Z",
+                          "updated_at":  "2026-12-06T23:33:10Z",
+                          "expires_at":  "2027-03-06T23:32:31Z",
+                          "workflow_run":  {
+                                               "id":  47716818943,
+                                               "repository_id":  1433703600,
+                                               "head_repository_id":  1433703600,
+                                               "head_branch":  "develop",
+                                               "head_sha":  "79d77a5f4ac5d3549bcec97cce58bcbfb1e2e1ac"
+                                           }
+                      }
+                  ]
+}

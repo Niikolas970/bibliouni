@@ -17,7 +17,7 @@ BiblioUni administra libros, estudiantes, prestamos y devoluciones. Este trabajo
 El objetivo general es verificar las reglas de prestamo y la consistencia de la API. Los objetivos especificos son probar operaciones positivas y negativas, validar contratos JSON, medir cobertura y preparar una verificacion repetible en GitHub Actions.
 
 ## 3. Resumen ejecutivo
-La ejecucion final de Maven registra 101 pruebas, sin fallos, errores ni omisiones (100% de exito). Los servicios alcanzan 100.00% de lineas y 100.00% de ramas. Newman ejecuta 23 requests y 64 aserciones, todas aprobadas. Swagger UI responde HTTP 200. Las 12 operaciones del OpenAPI generado tienen peticiones correspondientes. CI remoto y Pull Requests nuevos permanecen pendientes de autorizacion; no se presentan como aprobados.
+La ejecucion final de Maven registra 101 pruebas, sin fallos, errores ni omisiones (100% de exito). Los servicios alcanzan 100.00% de lineas y 100.00% de ramas. Newman ejecuta 23 requests y 64 aserciones, todas aprobadas. Swagger UI responde HTTP 200. Las 12 operaciones del OpenAPI generado tienen peticiones correspondientes. CI remoto verificado con resultado success. PR #6 integrado en develop; PR #7 abierto hacia main, sin fusionar.
 
 ## 4. Proyecto y alcance
 La arquitectura existente utiliza controladores REST, servicios de negocio y repositorios Spring Data JPA. LibroController y /api/libros equivalen academicamente a MaterialController y /api/materiales; no se duplico el dominio. Los libros requieren titulo, autor e ISBN no vacios y disponibilidad no negativa. La regla historica del ISBN es obligatoriedad y unicidad; no se impone ISBN-13 porque los datos y pruebas anteriores admiten identificadores internos. Los prestamos requieren referencias existentes, fechas ordenadas y disponibilidad. La multa es de 2.000 COP por dia de retraso. La devolucion restaura un ejemplar y no puede repetirse. El historial impide eliminar libros relacionados mediante integridad referencial.
@@ -72,7 +72,7 @@ Global: lineas 92.73%; ramas 96.88%. Servicios: lineas 100.00%; ramas 100.00%. L
 
 
 ## 11. Integracion continua
-El workflow contempla push en main, develop y feature/**, y pull_request hacia main y develop. Usa Ubuntu, Java 21 Temurin, cache Maven, clean verify y artefactos de JaCoCo y Surefire, con contents: read. La ejecucion remota y el artefacto descargable aun no estan verificados: requieren publicar la rama con autorizacion. El badge indica el estado remoto real, no sustituye una ejecucion de esta rama.
+El workflow contempla push en main, develop y feature/**, y pull_request hacia main y develop. Usa Ubuntu, Java 21 Temurin, cache Maven, clean verify y artefactos de JaCoCo y Surefire, con contents: read. La ejecucion remota https://github.com/Niikolas970/bibliouni/actions/runs/47716818943 termino con success para el PR #7. El artefacto quality-reports esta disponible y no ha expirado. El badge indica el estado remoto real, no sustituye una ejecucion de esta rama.
 
 ## 12. Registro de defectos verificables
 | ID | Descripcion y reproduccion | Esperado / obtenido | Severidad | Estado y evidencia |
@@ -87,13 +87,13 @@ No se contabilizan como defectos funcionales los permisos de cache Maven ni el b
 Tasa de exito Maven = 101/101 x 100 = 100%. Tasa de exito de aserciones Newman = 64/64 x 100 = 100%. Cobertura de operaciones = 12/12 x 100 = 100%. Incremento respecto a 70 pruebas de Unidad 2 = (101-70)/70 x 100 = 44,29%. Tasa de resolucion de los tres defectos registrados = 3/3 x 100 = 100%, considerando dos historicos y uno de Unidad 3. Servicios mantienen el 100%; la cobertura global cambia por la ampliacion de controladores. No se calcula densidad de defectos ni se interpreta cobertura como ausencia de errores.
 
 ## 14. Analisis critico
-MockMvc permite comprobar el contrato HTTP y la persistencia sin levantar un servidor externo. Newman complementa esta verificacion sobre una aplicacion real y descubre diferencias entre serializacion, rutas y expectativas del consumidor. JaCoCo ayuda a localizar codigo sin ejecutar, pero no mide por si solo la calidad de las aserciones. El umbral del 80% permanece obligatorio. GitHub Actions solo aportara evidencia remota cuando se publique y termine exitosamente; por ahora su configuracion esta preparada.
+MockMvc permite comprobar el contrato HTTP y la persistencia sin levantar un servidor externo. Newman complementa esta verificacion sobre una aplicacion real y descubre diferencias entre serializacion, rutas y expectativas del consumidor. JaCoCo ayuda a localizar codigo sin ejecutar, pero no mide por si solo la calidad de las aserciones. El umbral del 80% permanece obligatorio. GitHub Actions ejecuto Maven en Ubuntu con exito tanto en la rama de trabajo como en develop y el PR final. Los metadatos reales de ejecucion y artefactos se conservan en evidencias/unidad3/ci/.
 
 ## 15. Lecciones aprendidas
 Es necesario comprobar las referencias remotas antes de integrar trabajo anterior. Las respuestas 204 requieren aserciones distintas de las respuestas JSON. Los identificadores deben obtenerse de altas reales. Las validaciones de entrada y los errores de integridad necesitan contratos estables. Separar la base de Newman evita contaminar datos de desarrollo. El reporte debe distinguir metodos, invocaciones parametrizadas y aserciones externas para no inflar resultados.
 
 ## 16. Limitaciones y conclusiones
-Se verificaron reglas funcionales con H2. No se ejecutaron pruebas de carga, seguridad, concurrencia ni compatibilidad MySQL; no se afirma cobertura de esos aspectos. La API no incorpora autenticacion. La version Jupiter difiere del numero mayor solicitado por el material. No se dispone de capturas del Runner ni de CI remoto autorizado. El trabajo local mejora la API y conserva la regresion; la entrega permanece provisional hasta completar publicacion y evidencias manuales.
+Se verificaron reglas funcionales con H2. No se ejecutaron pruebas de carga, seguridad, concurrencia ni compatibilidad MySQL; no se afirma cobertura de esos aspectos. La API no incorpora autenticacion. La version Jupiter difiere del numero mayor solicitado por el material. No se dispone de capturas graficas del Runner ni de GitHub Actions; si existe evidencia JSON de CI remoto exitoso. El trabajo local mejora la API y conserva la regresion; la entrega permanece provisional hasta incorporar las capturas manuales. El PR final hacia main se mantiene abierto por instruccion expresa.
 
 ## 17. Referencias
 Spring. (s. f.). Spring Boot reference documentation. https://docs.spring.io/spring-boot/
@@ -119,7 +119,13 @@ PR Unidad 2: https://github.com/Niikolas970/bibliouni/pull/5
 
 Actions: https://github.com/Niikolas970/bibliouni/actions
 
-PR Unidad 3 y PR final: pendientes de autorizacion; no se inventan URLs.
+PR Unidad 3: https://github.com/Niikolas970/bibliouni/pull/6 (integrado en develop).
+
+PR final: https://github.com/Niikolas970/bibliouni/pull/7 (abierto hacia main, sin fusionar).
+
+CI exitoso: https://github.com/Niikolas970/bibliouni/actions/runs/47716818943
+
+Integracion de Unidad 3: 79d77a5f4ac5d3549bcec97cce58bcbfb1e2e1ac; conserva a3a76f9 como ancestro.
 
 Evidencias: evidencias/unidad3/maven.log, surefire/, jacoco/index.html, openapi.json, matriz-endpoints.md, postman/newman.json y postman/newman.html.
 
