@@ -31,3 +31,13 @@ build/
 
 ### VS Code ###
 .vscode/
+
+/.maven-cache/
+
+/unidad3-maven.log
+
+/.newman/
+/node_modules/
+/unidad3-app.log
+/BiblioUni_Unidad2_entrega.zip
+/Entrega_BiblioUni_Unidad3/
