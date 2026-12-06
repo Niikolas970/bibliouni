@@ -1,0 +1,596 @@
+{
+  "info": {
+    "name": "BiblioUni API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:18080"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "exec": [
+          "if (!pm.collectionVariables.get('isbn')) pm.collectionVariables.set('isbn','QA-'+Date.now());"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Flujo de negocio",
+      "item": [
+        {
+          "name": "Estado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/estado"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Crear libro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/libros",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"titulo\":\"Newman\",\"autor\":\"QA\",\"isbn\":\"{{isbn}}\",\"cantidadDisponible\":1}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
+                  "pm.collectionVariables.set('libroId',pm.response.json().id);",
+                  "pm.test('Contrato libro',()=>{const j=pm.response.json();['titulo','autor','isbn'].forEach(k=>pm.expect(j[k]).to.be.a('string'));pm.expect(j.id).to.be.a('number');pm.expect(j.cantidadDisponible).to.be.a('number');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar libros",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/libros"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('array');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar libro",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/libros/{{libroId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
+                  "pm.test('Contrato libro',()=>{const j=pm.response.json();['titulo','autor','isbn'].forEach(k=>pm.expect(j[k]).to.be.a('string'));pm.expect(j.id).to.be.a('number');pm.expect(j.cantidadDisponible).to.be.a('number');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Duplicado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/libros",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"titulo\":\"Newman\",\"autor\":\"QA\",\"isbn\":\"{{isbn}}\",\"cantidadDisponible\":1}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
+                  "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cantidad negativa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/libros",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"titulo\":\"Newman\",\"autor\":\"QA\",\"isbn\":\"NEG\",\"cantidadDisponible\":-1}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
+                  "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Libro incompleto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/libros",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
+                  "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Actualizar libro",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/libros/{{libroId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"titulo\":\"Newman\",\"autor\":\"QA\",\"isbn\":\"{{isbn}}\",\"cantidadDisponible\":1}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
+                  "pm.test('Contrato libro',()=>{const j=pm.response.json();['titulo','autor','isbn'].forEach(k=>pm.expect(j[k]).to.be.a('string'));pm.expect(j.id).to.be.a('number');pm.expect(j.cantidadDisponible).to.be.a('number');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Actualizar invalido",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/libros/{{libroId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"titulo\":\"Newman\",\"autor\":\"QA\",\"isbn\":\"{{isbn}}\",\"cantidadDisponible\":-1}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
+                  "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Crear estudiante",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/estudiantes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"identificacion\":\"{{isbn}}\",\"nombre\":\"QA\",\"correo\":\"{{isbn}}@example.com\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
+                  "pm.collectionVariables.set('estudianteId',pm.response.json().id);",
+                  "pm.test('Contrato estudiante',()=>{const j=pm.response.json();pm.expect(j.id).to.be.a('number');['nombre','correo','identificacion'].forEach(k=>pm.expect(j[k]).to.be.a('string'));});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Crear prestamo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/prestamos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"libroId\":\"{{libroId}}\",\"estudianteId\":\"{{estudianteId}}\",\"fechaPrestamo\":\"2026-12-01\",\"fechaVencimiento\":\"2026-12-08\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
+                  "pm.collectionVariables.set('prestamoId',pm.response.json().id);",
+                  "pm.test('Contrato prestamo',()=>{const j=pm.response.json();pm.expect(j.id).to.be.a('number');pm.expect(j.libro.id).to.be.a('number');pm.expect(j.estudiante.id).to.be.a('number');pm.expect(j.fechaPrestamo).to.be.a('string');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sin disponibilidad",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/prestamos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"libroId\":\"{{libroId}}\",\"estudianteId\":\"{{estudianteId}}\",\"fechaPrestamo\":\"2026-12-01\",\"fechaVencimiento\":\"2026-12-08\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
+                  "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar prestamos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/prestamos"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('array');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar prestamo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/prestamos/{{prestamoId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
+                  "pm.test('Contrato prestamo',()=>{const j=pm.response.json();pm.expect(j.id).to.be.a('number');pm.expect(j.libro.id).to.be.a('number');pm.expect(j.estudiante.id).to.be.a('number');pm.expect(j.fechaPrestamo).to.be.a('string');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Multa tardia",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/prestamos/{{prestamoId}}/multa?fecha=2026-12-10"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
+                  "pm.test('Multa exacta',()=>pm.expect(pm.response.json().multa).to.eql(4000));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Multa a tiempo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/prestamos/{{prestamoId}}/multa?fecha=2026-12-08"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
+                  "pm.test('Multa exacta',()=>pm.expect(pm.response.json().multa).to.eql(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Devolver",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/prestamos/{{prestamoId}}/devolucion?fecha=2026-12-10"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Devolucion duplicada",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/prestamos/{{prestamoId}}/devolucion?fecha=2026-12-10"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
+                  "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Prestamo incompleto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/prestamos",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
+                  "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Integridad libro",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/libros/{{libroId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
+                  "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Estudiante invalido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/estudiantes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"correo\":\"invalido\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
+                  "pm.test('Error descrito',()=>{const j=pm.response.json();pm.expect(j.error||j.detail||j.message).to.be.a('string');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Crear libro eliminable",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/libros",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"titulo\":\"Newman\",\"autor\":\"QA\",\"isbn\":\"{{isbn}}-delete\",\"cantidadDisponible\":1}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('JSON',()=>{pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.be.an('object');});",
+                  "pm.collectionVariables.set('eliminarId',pm.response.json().id);",
+                  "pm.test('Contrato libro',()=>{const j=pm.response.json();['titulo','autor','isbn'].forEach(k=>pm.expect(j[k]).to.be.a('string'));pm.expect(j.id).to.be.a('number');pm.expect(j.cantidadDisponible).to.be.a('number');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Eliminar libro",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/libros/{{eliminarId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 204',()=>pm.response.to.have.status(204));",
+                  "pm.test('Sin cuerpo',()=>pm.expect(pm.response.text()).to.eql(''));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
