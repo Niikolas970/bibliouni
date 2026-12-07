@@ -1,0 +1,72 @@
+{
+  "maven": {
+    "total": 101,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "unitarias": 58,
+    "api": 35,
+    "integracion": 8
+  },
+  "cobertura": {
+    "global": {
+      "lc": 153,
+      "lm": 12,
+      "bc": 62,
+      "bm": 2
+    },
+    "service": {
+      "lc": 64,
+      "lm": 0,
+      "bc": 60,
+      "bm": 0
+    }
+  },
+  "newman": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 23,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 46,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 23,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 23,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 23,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 64,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 23,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 23,
+      "pending": 0,
+      "failed": 0
+    }
+  }
+}

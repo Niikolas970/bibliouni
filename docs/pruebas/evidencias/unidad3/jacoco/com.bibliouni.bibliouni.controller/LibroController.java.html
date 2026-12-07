@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LibroController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">bibliouni</a> &gt; <a href="index.source.html" class="el_package">com.bibliouni.bibliouni.controller</a> &gt; <span class="el_source">LibroController.java</span></div><h1>LibroController.java</h1><pre class="source lang-java linenums">package com.bibliouni.bibliouni.controller;
+
+import com.bibliouni.bibliouni.model.Libro;
+import com.bibliouni.bibliouni.service.LibroService;
+import com.bibliouni.bibliouni.repository.LibroRepository;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.PositiveOrZero;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/api/libros&quot;)
+public class LibroController {
+    private final LibroService servicio;
+    private final LibroRepository repositorio;
+<span class="fc" id="L19">    public LibroController(LibroService servicio, LibroRepository repositorio) {</span>
+<span class="fc" id="L20">        this.servicio = servicio;</span>
+<span class="fc" id="L21">        this.repositorio = repositorio;</span>
+<span class="fc" id="L22">    }</span>
+<span class="fc" id="L23">    public record Actualizacion(@NotBlank String titulo, @NotBlank String autor,</span>
+                                @NotBlank String isbn, @PositiveOrZero int cantidadDisponible) {}
+<span class="fc" id="L25">    @GetMapping public List&lt;Libro&gt; listarLibros() { return servicio.listarLibros(); }</span>
+    @GetMapping(&quot;/{id}&quot;) public Libro buscar(@PathVariable Long id) {
+<span class="fc" id="L27">        return servicio.buscarPorId(id).orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND, &quot;Libro inexistente&quot;));</span>
+    }
+    @PostMapping @ResponseStatus(HttpStatus.CREATED)
+<span class="fc" id="L30">    public Libro registrarLibro(@Valid @RequestBody Libro libro) { return servicio.registrarLibro(libro); }</span>
+    @PutMapping(&quot;/{id}&quot;) public Libro actualizar(@PathVariable Long id, @Valid @RequestBody Actualizacion datos) {
+<span class="fc" id="L32">        Libro libro = buscar(id);</span>
+<span class="pc bpc" id="L33" title="2 of 4 branches missed.">        if (!libro.getIsbn().equals(datos.isbn()) &amp;&amp; repositorio.existsByIsbn(datos.isbn()))</span>
+<span class="nc" id="L34">            throw new IllegalStateException(&quot;Ya existe un libro registrado con ese ISBN&quot;);</span>
+<span class="fc" id="L35">        libro.setTitulo(datos.titulo()); libro.setAutor(datos.autor()); libro.setIsbn(datos.isbn());</span>
+<span class="fc" id="L36">        libro.setCantidadDisponible(datos.cantidadDisponible());</span>
+<span class="fc" id="L37">        return repositorio.save(libro);</span>
+    }
+    @DeleteMapping(&quot;/{id}&quot;) @ResponseStatus(HttpStatus.NO_CONTENT)
+<span class="fc" id="L40">    public void eliminar(@PathVariable Long id) { repositorio.delete(buscar(id)); }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
