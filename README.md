@@ -38,5 +38,5 @@ Resultado real: 23 requests, 64 aserciones aprobadas. Cobertura OpenAPI: 12/12 o
 - [Matriz OpenAPI](docs/pruebas/evidencias/unidad3/matriz-endpoints.md)
 
 ## Limitaciones
-CI remoto aprobado. [PR #6](https://github.com/Niikolas970/bibliouni/pull/6) integrado en develop; [PR #7](https://github.com/Niikolas970/bibliouni/pull/7) abierto hacia main. [Ejecucion exitosa](https://github.com/Niikolas970/bibliouni/actions/runs/47716818943). Capturas manuales pendientes. Sin pruebas de carga, seguridad, concurrencia ni MySQL. Jupiter 6 conserva el enfoque Jupiter del material JUnit 5; se mantiene la version administrada por Boot.
+CI remoto aprobado. [PR #6](https://github.com/Niikolas970/bibliouni/pull/6) integrado en develop; [PR #7](https://github.com/Niikolas970/bibliouni/pull/7) abierto hacia main. [Ejecucion exitosa](https://github.com/Niikolas970/bibliouni/actions/runs/47716818943). Capturas autenticas incorporadas al informe. Runner manual: 64 aserciones aprobadas, cero fallos, 2,865 s y promedio 34 ms; ejecucion separada de Newman. Sin pruebas de carga, seguridad, concurrencia ni MySQL. Jupiter 6 conserva el enfoque Jupiter del material JUnit 5; se mantiene la version administrada por Boot.
 

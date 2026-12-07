@@ -93,7 +93,7 @@ MockMvc permite comprobar el contrato HTTP y la persistencia sin levantar un ser
 Es necesario comprobar las referencias remotas antes de integrar trabajo anterior. Las respuestas 204 requieren aserciones distintas de las respuestas JSON. Los identificadores deben obtenerse de altas reales. Las validaciones de entrada y los errores de integridad necesitan contratos estables. Separar la base de Newman evita contaminar datos de desarrollo. El reporte debe distinguir metodos, invocaciones parametrizadas y aserciones externas para no inflar resultados.
 
 ## 16. Limitaciones y conclusiones
-Se verificaron reglas funcionales con H2. No se ejecutaron pruebas de carga, seguridad, concurrencia ni compatibilidad MySQL; no se afirma cobertura de esos aspectos. La API no incorpora autenticacion. La version Jupiter difiere del numero mayor solicitado por el material. No se dispone de capturas graficas del Runner ni de GitHub Actions; si existe evidencia JSON de CI remoto exitoso. El trabajo local mejora la API y conserva la regresion; la entrega permanece provisional hasta incorporar las capturas manuales. El PR final hacia main se mantiene abierto por instruccion expresa.
+Se verificaron reglas funcionales con H2. No se ejecutaron pruebas de carga, seguridad, concurrencia ni compatibilidad MySQL; no se afirma cobertura de esos aspectos. La API no incorpora autenticacion. La version Jupiter difiere del numero mayor solicitado por el material. Se incorporaron las tres capturas autenticas suministradas por el estudiante y verificadas visualmente: Runner, JaCoCo y GitHub Actions. El trabajo local mejora la API y conserva la regresion; la entrega incluye las capturas autenticas. El PR final hacia main se mantiene abierto por instruccion expresa.
 
 ## 17. Referencias
 Spring. (s. f.). Spring Boot reference documentation. https://docs.spring.io/spring-boot/
@@ -129,7 +129,19 @@ Integracion de Unidad 3: 79d77a5f4ac5d3549bcec97cce58bcbfb1e2e1ac; conserva a3a7
 
 Evidencias: evidencias/unidad3/maven.log, surefire/, jacoco/index.html, openapi.json, matriz-endpoints.md, postman/newman.json y postman/newman.html.
 
-Capturas autenticas pendientes: Runner Postman, JaCoCo por paquetes y GitHub Actions verde. Consultar instrucciones_capturas.md. No se insertaron imagenes simuladas.
+Capturas autenticas incorporadas en el apartado siguiente. La captura JaCoCo muestra cobertura de instrucciones del 91%; esta medida es distinta de la cobertura de lineas del 92,73%.
 
 Parametrizacion total verificada en Surefire: 10 metodos y 40 invocaciones, incluidas en las 101 ejecuciones. Metodos totales de prueba: 71.
 
+
+## 19. Collection Runner y evidencias graficas finales
+
+La ejecucion manual de Postman Collection Runner, cotejada visualmente con la captura, registra 64 aserciones aprobadas, 0 fallidas, 0 errores y 0 omitidas; duracion de 2,865 segundos y respuesta promedio de 34 ms. Corresponde a una ejecucion diferente de Newman. No se suman sus 64 aserciones a las de Newman ni a las 101 pruebas Maven. Newman conserva su reporte JSON original y sus tiempos propios.
+
+![Postman Collection Runner: 64 aprobadas y cero fallos](evidencias/unidad3/postman/07_Captura_Postman.png)
+
+![JaCoCo: cobertura por paquetes; servicios al 100%](evidencias/unidad3/jacoco/08_Captura_JaCoCo.png)
+
+![GitHub Actions: CI exitoso y artefacto quality-reports](evidencias/unidad3/09_Captura_GitHub_Actions.png)
+
+La captura de GitHub Actions evidencia una ejecucion anterior exitosa del PR #7. Los checks de la actualizacion documental final se consultan en el mismo PR; no se atribuye esta imagen a una ejecucion posterior.

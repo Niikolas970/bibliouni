@@ -1,0 +1,12 @@
+{
+  "herramienta": "Postman Collection Runner",
+  "fuente": "Captura autentica del estudiante cotejada visualmente",
+  "pruebas_aprobadas": 64,
+  "fallos": 0,
+  "errores": 0,
+  "omisiones": 0,
+  "duracion_segundos": 2.865,
+  "respuesta_promedio_ms": 34,
+  "verificacion_visual_captura": "completada",
+  "nota": "Ejecucion manual distinta de Newman; no sumar sus aserciones a las de Newman como pruebas independientes."
+}
